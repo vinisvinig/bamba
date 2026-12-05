@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makeasy · A gente pega o complicado e deixa fácil</title>
+<meta name="description" content="Makeasy é uma agência de design e sites. Sites que abrem rápido e explicam o teu negócio em segundos, redesign de produto e consultoria UX.">
+<meta property="og:title" content="Makeasy · Complicado entra. Fácil sai.">
+<meta property="og:description" content="Sites, redesign de produto e consultoria UX para quem quer parar de complicar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315140F'/%3E%3Cpath d='M12 40c8-22 14 10 22-6s10-14 18 2' stroke='%23FF5B2E' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Clash";src:url({{clash}}) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Figtree";src:url({{figtree}}) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  --paper:#F3EFE6;--paper2:#EAE4D7;--ink:#15140F;--muted:#6B665A;--line:#D8D1C2;
+  --orange:#FF5B2E;--lilac:#CFC2FF;--peach:#FFD5B5;--sky:#C2E4F3;--mint:#CBEFD2;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Figtree",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+.display{font-family:"Clash",sans-serif;font-weight:600;letter-spacing:-.02em;line-height:.95}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#000}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:18px;height:18px}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:18px 0;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(243,239,230,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Clash";font-weight:600;font-size:24px;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none;opacity:.75}
+nav ul a:hover{opacity:1}
+nav .btn{padding:11px 20px;font-size:14px}
+
+/* HERO: o fio que desembaraça */
+#hero{height:260vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+.h-top,.h-bot{position:relative;z-index:2}
+.h-top h1{font-size:clamp(50px,min(8.4vw,15vh),132px)}
+.h-top h1 span{display:block}
+.h-top .kicker{margin-bottom:22px}
+.knot{position:relative;height:clamp(150px,26vh,260px);margin:clamp(6px,2vh,24px) 0}
+.knot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.knot path{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.knot .tip{fill:var(--orange)}
+.chip{position:absolute;left:0;top:0;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 2px 0 var(--ink),0 0 0 2px var(--ink);font-size:14px;font-weight:700;white-space:nowrap;will-change:transform,opacity;pointer-events:none}
+.chip s{text-decoration-thickness:2px;text-decoration-color:var(--orange)}
+.h-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.h-bot h2{font-size:clamp(50px,min(8.4vw,15vh),132px);color:var(--ink)}
+.h-bot h2 em{font-style:normal;color:var(--orange);position:relative}
+.h-bot .side{max-width:340px;padding-bottom:12px}
+.h-bot .side p{color:var(--muted);margin-bottom:18px}
+.reveal-word{display:inline-block;clip-path:inset(0 100% 0 0);transition:none}
+.hint{transition:opacity .3s;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.hint i{width:2px;height:26px;background:var(--muted);display:block;animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* FAIXA */
+.strip{background:var(--ink);color:var(--paper);overflow:hidden;padding:20px 0;border-block:2px solid var(--ink)}
+.strip .row{display:flex;gap:44px;width:max-content;animation:roll 34s linear infinite;font-family:"Clash";font-weight:500;font-size:clamp(22px,3vw,34px);white-space:nowrap}
+.strip .row span{display:flex;align-items:center;gap:44px}
+.strip .row span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange)}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+section.block{padding:clamp(80px,12vw,150px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(36px,5vw,64px);flex-wrap:wrap}
+.head h2{font-size:clamp(44px,6.4vw,92px)}
+.head p{max-width:420px;color:var(--muted)}
+
+/* SERVIÇOS */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:22px;box-shadow:0 0 0 2px var(--ink);position:relative;transition:transform .3s}
+.svc:hover{transform:translateY(-6px) rotate(-.6deg)}
+.svc:nth-child(1){background:var(--peach)}
+.svc:nth-child(2){background:var(--lilac)}
+.svc:nth-child(3){background:var(--sky)}
+.svc .n{font-family:"Clash";font-weight:500;font-size:15px}
+.svc h3{font-family:"Clash";font-weight:600;font-size:clamp(30px,2.8vw,40px);line-height:1;letter-spacing:-.02em}
+.ba{display:grid;gap:10px;font-size:15.5px}
+.ba div{background:rgba(255,255,255,.55);border-radius:14px;padding:12px 14px}
+.ba b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.ba .antes{text-decoration:line-through;text-decoration-color:var(--orange);text-decoration-thickness:2px;color:#4a463d}
+.svc ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.svc .price{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:16px}
+.svc .price small{font-size:13px;font-weight:600;color:#3d3a33}
+.svc .price strong{font-family:"Clash";font-weight:600;font-size:26px}
+
+/* PORTFÓLIO */
+.work{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{text-decoration:none;display:block;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px var(--ink);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 0 0 2px var(--ink),0 10px 0 var(--ink)}
+.card .img{aspect-ratio:16/10;overflow:hidden;border-bottom:2px solid var(--ink);background:var(--paper2)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.05)}
+.card .meta{padding:14px 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h4{font-family:"Clash";font-weight:600;font-size:20px;line-height:1.1}
+.card p{font-size:13.5px;color:var(--muted)}
+.card .go{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:background .2s,transform .3s}
+.card:hover .go{background:var(--orange);transform:rotate(-45deg)}
+.card .go svg{width:16px;height:16px}
+.card.wide{grid-column:span 2}
+.card.wide .img{aspect-ratio:16/9.2}
+.note{margin-top:22px;font-size:14px;color:var(--muted)}
+
+/* CASES */
+#cases{background:var(--ink);color:var(--paper)}
+#cases .kicker,#cases .head p{color:#A9A394}
+.cases{display:grid;gap:16px}
+.case{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:34px;border-radius:var(--r);background:#1F1E18;box-shadow:inset 0 0 0 1px #34322a}
+.case .big{font-family:"Clash";font-weight:600;font-size:clamp(54px,6vw,84px);line-height:.9;color:var(--orange)}
+.case .big small{display:block;font-family:"Figtree";font-size:14px;font-weight:600;color:#A9A394;margin-top:10px;letter-spacing:0}
+.case h3{font-family:"Clash";font-weight:600;font-size:28px;margin-bottom:18px}
+.psr{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;font-size:15px;color:#D5CFC0}
+.psr b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);margin-bottom:6px}
+
+/* PASSOS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:34px;height:4px;background:var(--ink);border-radius:4px;transform-origin:left;transform:scaleX(var(--p,0))}
+.step{padding-right:30px}
+.step .dot{width:72px;height:72px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px var(--ink);display:grid;place-items:center;font-family:"Clash";font-weight:600;font-size:28px;position:relative;margin-bottom:26px;transition:background .3s}
+.step.on .dot{background:var(--orange)}
+.step h3{font-family:"Clash";font-weight:600;font-size:30px;line-height:1.05;margin-bottom:10px}
+.step p{color:var(--muted)}
+
+/* PORQUE */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why div{padding:26px;border-radius:var(--r);background:var(--paper2)}
+.why strong{display:block;font-family:"Clash";font-weight:600;font-size:24px;line-height:1.05;margin-bottom:10px}
+.why p{font-size:15.5px;color:var(--muted)}
+
+/* BRIEFING */
+#contato{padding-bottom:0}
+.brief{background:var(--orange);border-radius:32px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,70px);box-shadow:0 0 0 2px var(--ink),0 10px 0 var(--ink)}
+.brief h2{font-size:clamp(48px,6vw,88px)}
+.brief .lead{margin-top:18px;font-size:18px;max-width:380px}
+.brief .contacts{margin-top:34px;display:grid;gap:10px;font-weight:600}
+.brief .contacts a{text-decoration:none;display:flex;gap:10px;align-items:center}
+.brief .contacts a:hover{text-decoration:underline}
+.brief .contacts small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;width:84px;opacity:.7}
+form{display:grid;gap:22px;background:var(--paper);border-radius:22px;padding:clamp(22px,3vw,34px);box-shadow:0 0 0 2px var(--ink)}
+fieldset{border:0;display:grid;gap:10px}
+legend{font-weight:800;font-size:15px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-block;padding:9px 15px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink);font-weight:600;font-size:14.5px;transition:background .15s,color .15s}
+.opts input:checked+span{background:var(--ink);color:var(--paper)}
+.opts input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.field{width:100%;font:inherit;padding:14px 16px;border-radius:14px;border:0;box-shadow:inset 0 0 0 2px var(--ink);background:#fff;color:var(--ink)}
+.field:focus{outline:3px solid var(--orange);outline-offset:1px}
+form .btn{justify-content:center;width:100%;padding:18px}
+form .tiny{font-size:13px;color:var(--muted);text-align:center;margin-top:-10px}
+
+footer{padding:70px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+footer .logo{color:var(--ink)}
+
+.fade{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.fade.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .services{grid-template-columns:1fr}
+  .work{grid-template-columns:repeat(2,1fr)}
+  .card.wide{grid-column:span 2}
+  .case{grid-template-columns:1fr;gap:16px}
+  .why{grid-template-columns:repeat(2,1fr)}
+  .brief{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  nav ul{display:none}
+  .h-bot{flex-direction:column;align-items:flex-start;gap:14px}
+  .h-bot .side{padding:0}
+  .h-bot .side p{margin-bottom:14px;font-size:15px}
+  .chip{font-size:12px;padding:6px 10px}
+  .hint{display:none}
+  .chip:nth-of-type(2),.chip:nth-of-type(4){display:none}
+  .stage{padding-top:60px}
+  .work{grid-template-columns:1fr}
+  .card.wide{grid-column:auto}
+  .psr{grid-template-columns:1fr;gap:14px}
+  .case{padding:24px}
+  .steps{grid-template-columns:1fr;gap:34px}
+  .steps::before{left:34px;right:auto;top:0;bottom:0;width:4px;height:auto;transform-origin:top;transform:scaleY(var(--p,0))}
+  .step{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:0}
+  .step .dot{margin:0}
+  .why{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .strip .row{animation:none}
+  .fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#hero" aria-label="Makeasy, início">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#15140F"/><path d="M12 40c8-22 14 10 22-6s10-14 18 2" stroke="#FF5B2E" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+      Makeasy
+    </a>
+    <ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#trabalhos">Trabalhos</a></li>
+      <li><a href="#cases">Experiência</a></li>
+      <li><a href="#como">Como funciona</a></li>
+    </ul>
+    <a class="btn" href="#contato">Bora conversar</a>
+  </div>
+</nav>
+
+<header id="hero">
+  <div class="stage">
+    <div class="wrap h-top">
+      <p class="kicker">Makeasy · design, sites e produto digital</p>
+      <h1 class="display"><span>Complicado</span><span>entra.</span></h1>
+    </div>
+    <div class="knot" id="knot" aria-hidden="true">
+      <svg id="knotSvg"><path id="knotPath"/><circle class="tip" id="knotTip" r="11"/></svg>
+      <span class="chip" data-t=".16"><s>site que não abre</s></span>
+      <span class="chip" data-t=".34"><s>menu confuso</s></span>
+      <span class="chip" data-t=".52"><s>ninguém te acha</s></span>
+      <span class="chip" data-t=".70"><s>cara de 2015</s></span>
+      <span class="chip" data-t=".86"><s>cliente que desiste</s></span>
+    </div>
+    <div class="wrap h-bot">
+      <h2 class="display"><span class="reveal-word" id="rw"><em>Fácil</em> sai.</span></h2>
+      <div class="side">
+        <p>A gente desembaraça teu site, teu produto e tua presença digital. Sem template, sem enrolação, com gente de verdade do outro lado.</p>
+        <a class="btn" href="#contato">Começar pelo briefing
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="hint"><i></i>role e veja</div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true">
+  <div class="row">
+    <span>Sem template</span><span>Sem WordPress</span><span>Resposta no mesmo dia</span><span>Código que é teu</span><span>Abre rápido no celular</span><span>Proposta em até 24h</span>
+    <span>Sem template</span><span>Sem WordPress</span><span>Resposta no mesmo dia</span><span>Código que é teu</span><span>Abre rápido no celular</span><span>Proposta em até 24h</span>
+  </div>
+</div>
+
+<main>
+<section class="block" id="servicos">
+  <div class="wrap">
+    <div class="head fade">
+      <div>
+        <p class="kicker">O que a gente faz</p>
+        <h2 class="display">Três jeitos de<br>simplificar.</h2>
+      </div>
+      <p>Cada serviço começa com o problema que tu tem hoje e termina com o que muda depois. Os valores são o ponto de partida, a proposta sai sob medida.</p>
+    </div>
+    <div class="services">
+      <article class="svc fade">
+        <span class="n">01</span>
+        <h3>Site que vende</h3>
+        <div class="ba">
+          <div><b>Antes</b><span class="antes">Ninguém te acha, e quem acha não entende o que tu faz.</span></div>
+          <div><b>Depois</b>Abre na hora, explica em cinco segundos e leva direto pro teu WhatsApp.</div>
+        </div>
+        <ul><li>Site sob medida</li><li>SEO técnico</li><li>Textos</li><li>Publicação</li></ul>
+        <div class="price"><small>a partir de</small><strong>R$ 2.500</strong></div>
+      </article>
+      <article class="svc fade">
+        <span class="n">02</span>
+        <h3>Redesign de produto</h3>
+        <div class="ba">
+          <div><b>Antes</b><span class="antes">Usuário se perde, abandona no meio e o suporte não para.</span></div>
+          <div><b>Depois</b>Fluxo claro, interface consistente e número de conversão subindo.</div>
+        </div>
+        <ul><li>Auditoria UX/UI</li><li>Redesign</li><li>Design System</li><li>Suporte pós-lançamento</li></ul>
+        <div class="price"><small>a partir de</small><strong>R$ 4.000</strong></div>
+      </article>
+      <article class="svc fade">
+        <span class="n">03</span>
+        <h3>Consultoria UX</h3>
+        <div class="ba">
+          <div><b>Antes</b><span class="antes">Decisão de produto no achismo, roadmap que muda toda semana.</span></div>
+          <div><b>Depois</b>Pesquisa com usuário, protótipo testado e prioridade clara.</div>
+        </div>
+        <ul><li>Pesquisa</li><li>Protótipo</li><li>Teste de usabilidade</li><li>Roadmap</li></ul>
+        <div class="price"><small>a partir de</small><strong>R$ 3.000</strong></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="trabalhos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head fade">
+      <div>
+        <p class="kicker">Trabalhos</p>
+        <h2 class="display">Abre, rola,<br>mexe.</h2>
+      </div>
+      <p>Sites de portfólio feitos do zero, cada um com uma ideia própria. Clica e testa no teu celular.</p>
+    </div>
+    <div class="work">
+      <a class="card wide fade" href="https://vinisvinig.github.io/lume-estudio/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{lume}}" alt="Site Lume Estúdio" loading="lazy"></div>
+        <div class="meta"><div><h4>Lume Estúdio</h4><p>Estúdio criativo · a lâmpada troca a pergunta pela resposta</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card wide fade" href="https://vinisvinig.github.io/clareira-perfumaria/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{clareira}}" alt="Site Clareira Perfumaria" loading="lazy"></div>
+        <div class="meta"><div><h4>Clareira</h4><p>Perfumaria · uma clareira encantada que muda com o scroll</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/clinica-folego/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{folego}}" alt="Site Clínica Fôlego" loading="lazy"></div>
+        <div class="meta"><div><h4>Fôlego</h4><p>Clínica médica</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/clinica-zenite/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{zenite}}" alt="Site Clínica Zênite" loading="lazy"></div>
+        <div class="meta"><div><h4>Zênite</h4><p>Clínica médica</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/advocacia-familia-lemos-ferraz/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{lemos}}" alt="Site Lemos e Ferraz Advocacia" loading="lazy"></div>
+        <div class="meta"><div><h4>Lemos &amp; Ferraz</h4><p>Advocacia de família</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/brasa-hamburgueria/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{brasa}}" alt="Site Brasa Hamburgueria" loading="lazy"></div>
+        <div class="meta"><div><h4>Brasa</h4><p>Hamburgueria</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/barbearia-navalha/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{navalha}}" alt="Site Barbearia Navalha" loading="lazy"></div>
+        <div class="meta"><div><h4>Navalha</h4><p>Barbearia</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/pousada-duna/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{duna}}" alt="Site Pousada Duna" loading="lazy"></div>
+        <div class="meta"><div><h4>Duna</h4><p>Pousada</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+    </div>
+    <p class="note fade">Marcas criadas para o portfólio. Os sites são de verdade e funcionam.</p>
+  </div>
+</section>
+
+<section class="block" id="cases">
+  <div class="wrap">
+    <div class="head fade">
+      <div>
+        <p class="kicker">Experiência</p>
+        <h2 class="display">Produto digital,<br>com número.</h2>
+      </div>
+      <p>A bagagem que vem junto em cada projeto: anos desenhando produto digital em escala, onde cada decisão tinha que provar resultado.</p>
+    </div>
+    <div class="cases">
+      <article class="case fade">
+        <div class="big">2,5M+<small>usuários impactados</small></div>
+        <div>
+          <h3>Plataforma educacional · SESI RS</h3>
+          <div class="psr">
+            <div><b>Problema</b>Plataforma com interface complexa e baixa retenção, difícil de engajar.</div>
+            <div><b>Solução</b>Redesign focado em usabilidade, hierarquia visual e um design system para toda a rede.</div>
+            <div><b>Resultado</b>Virou modelo adotado por FIERGS, SESI, SENAI e IEL, com mais de 2,5 milhões de pessoas impactadas.</div>
+          </div>
+        </div>
+      </article>
+      <article class="case fade">
+        <div class="big">-65%<small>no tempo de análise</small></div>
+        <div>
+          <h3>Inteligência de dados em saúde</h3>
+          <div class="psr">
+            <div><b>Problema</b>Dados espalhados em várias fontes, análise lenta e decisão travada.</div>
+            <div><b>Solução</b>Dashboards consolidados, com visualização clara e o observatório reorganizado.</div>
+            <div><b>Resultado</b>Redução estimada de 65% no tempo de análise e mais de 500 pessoas usando no dia a dia.</div>
+          </div>
+        </div>
+      </article>
+      <article class="case fade">
+        <div class="big">R$1M+<small>em editais captados</small></div>
+        <div>
+          <h3>Captação de recursos</h3>
+          <div class="psr">
+            <div><b>Problema</b>Fluxo de editais confuso, muita gente desistia no meio.</div>
+            <div><b>Solução</b>Fluxo redesenhado do zero, com menos etapas e retorno visual a cada passo.</div>
+            <div><b>Resultado</b>A plataforma ajudou a captar mais de R$ 1 milhão em editais.</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="como">
+  <div class="wrap">
+    <div class="head fade">
+      <div>
+        <p class="kicker">Como funciona</p>
+        <h2 class="display">Três passos.<br>Nenhum nó.</h2>
+      </div>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step"><span class="dot">1</span><div><h3>Conversa</h3><p>Tu conta o que precisa pelo WhatsApp ou pelo briefing aqui embaixo. Quinze minutos bastam.</p></div></div>
+      <div class="step"><span class="dot">2</span><div><h3>Proposta em até 24h</h3><p>Escopo, prazo e valor fechados, por escrito. Sem letra miúda.</p></div></div>
+      <div class="step"><span class="dot">3</span><div><h3>Entrega</h3><p>Tu acompanha cada etapa, pede ajustes e recebe tudo publicado e funcionando.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="head fade">
+      <div>
+        <p class="kicker">Por que Makeasy</p>
+        <h2 class="display">O fácil dá<br>trabalho. Pra gente.</h2>
+      </div>
+    </div>
+    <div class="why">
+      <div class="fade"><strong>Foco em resultado</strong><p>Bonito é o mínimo. O site existe pra trazer cliente, e é isso que a gente mede.</p></div>
+      <div class="fade"><strong>Feito do zero</strong><p>Nada de tema pronto. Cada projeto tem uma ideia visual que só ele tem.</p></div>
+      <div class="fade"><strong>Movimento</strong><p>Animações e detalhes que fazem a pessoa parar de rolar e lembrar de ti.</p></div>
+      <div class="fade"><strong>Conversa direta</strong><p>Tu fala com quem faz. Sem atendimento em cadeia, sem sumiço.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contato">
+  <div class="wrap">
+    <div class="brief fade">
+      <div>
+        <p class="kicker" style="color:var(--ink)">Briefing rápido</p>
+        <h2 class="display">Bora<br>simplificar?</h2>
+        <p class="lead">Marca as opções, manda, e a conversa já começa no WhatsApp com tudo explicado.</p>
+        <div class="contacts">
+          <a href="https://wa.me/5551997078984" target="_blank" rel="noopener"><small>WhatsApp</small>(51) 99707-8984</a>
+          <a href="mailto:vini.girardi14@gmail.com"><small>E-mail</small>vini.girardi14@gmail.com</a>
+          <a href="https://linkedin.com/in/vinicius-souza-girardi" target="_blank" rel="noopener"><small>LinkedIn</small>Vinícius Girardi</a>
+        </div>
+      </div>
+      <form id="brief">
+        <fieldset>
+          <legend>O que tu precisa?</legend>
+          <div class="opts">
+            <label><input type="radio" name="o" value="um site novo" checked><span>Site novo</span></label>
+            <label><input type="radio" name="o" value="refazer meu site"><span>Refazer meu site</span></label>
+            <label><input type="radio" name="o" value="redesign do meu produto/app"><span>Produto ou app</span></label>
+            <label><input type="radio" name="o" value="uma consultoria de UX"><span>Consultoria UX</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Pra quando?</legend>
+          <div class="opts">
+            <label><input type="radio" name="p" value="o quanto antes" checked><span>O quanto antes</span></label>
+            <label><input type="radio" name="p" value="este mês"><span>Este mês</span></label>
+            <label><input type="radio" name="p" value="sem pressa"><span>Sem pressa</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><label for="neg">Teu negócio, em uma linha</label></legend>
+          <input class="field" id="neg" name="n" placeholder="Ex.: clínica de fisioterapia em Porto Alegre" maxlength="140">
+        </fieldset>
+        <button class="btn" type="submit">Mandar no WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="tiny">Resposta no mesmo dia útil.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#hero"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#15140F"/><path d="M12 40c8-22 14 10 22-6s10-14 18 2" stroke="#FF5B2E" stroke-width="6" fill="none" stroke-linecap="round"/></svg>Makeasy</a>
+    <span>Complicado entra. Fácil sai. · © 2026 Makeasy</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav = document.getElementById('nav');
+  var hero = document.getElementById('hero');
+  var knot = document.getElementById('knot');
+  var svg = document.getElementById('knotSvg');
+  var path = document.getElementById('knotPath');
+  var tip = document.getElementById('knotTip');
+  var rw = document.getElementById('rw');
+  var chips = [].slice.call(knot.querySelectorAll('.chip'));
+  var N = 420, W = 0, H = 0;
+
+  function ease(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+  // ponto do fio em t (0..1) com embaraço k (1 = nó, 0 = reto)
+  function pt(t, k){
+    var pad = W < 700 ? 20 : 40;
+    var x = pad + t*(W - pad*2);
+    var y = H/2;
+    var a = Math.min(H*0.34, W*0.075);
+    var f = W < 700 ? 3.5 : 6.5;
+    // laços: oscila x pra trás e pra frente
+    x += k * a * 1.15 * Math.sin(t*Math.PI*2*f + .4);
+    y += k * a * Math.cos(t*Math.PI*2*f + .4);
+    // ondulação grande + ruído
+    y += k * a * .9 * Math.sin(t*Math.PI*2*1.3 + 1.1);
+    y += k * a * .35 * Math.sin(t*Math.PI*2*11.7);
+    x += k * a * .25 * Math.cos(t*Math.PI*2*9.1);
+    // bordas presas
+    var edge = Math.min(1, t*7, (1-t)*7);
+    return [x, H/2 + (y - H/2) * edge];
+  }
+  function draw(p){
+    var k = 1 - ease(p);
+    var d = '';
+    for (var i=0;i<=N;i++){
+      var q = pt(i/N, k);
+      d += (i?'L':'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+    }
+    path.setAttribute('d', d);
+    var e = pt(1, k); tip.setAttribute('cx', e[0]); tip.setAttribute('cy', e[1]);
+    chips.forEach(function(c, i){
+      var t = +c.dataset.t, q = pt(t, k);
+      var fall = Math.max(0, Math.min(1, (p - .12 - i*.07) / .3));
+      var cw = c.offsetWidth, ch = c.offsetHeight;
+      var dx = q[0] - cw/2, dy = q[1] - ch - 14 + fall*fall*260;
+      var rot = (i%2 ? 1 : -1) * (6 + fall*28);
+      c.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)';
+      c.style.opacity = 1 - fall;
+    });
+    var r = Math.max(0, Math.min(1, (p - .55) / .35));
+    rw.style.clipPath = 'inset(-10% ' + (100 - r*100) + '% -10% 0)';
+  }
+  function size(){
+    var b = knot.getBoundingClientRect(); W = b.width; H = b.height;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  }
+  var ticking = false, last = -1;
+  function onScroll(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var y = scrollY;
+      nav.classList.toggle('solid', y > 40);
+      var span = hero.offsetHeight - innerHeight;
+      var p = reduce ? 1 : Math.max(0, Math.min(1, y / (span * .9)));
+      document.querySelector('.hint').style.opacity = p > .05 ? 0 : 1;
+      if (Math.abs(p - last) > .0005) { draw(p); last = p; }
+      // passos
+      var st = document.getElementById('steps');
+      var b = st.getBoundingClientRect();
+      var sp = Math.max(0, Math.min(1, (innerHeight*.75 - b.top) / (b.height + innerHeight*.15)));
+      st.style.setProperty('--p', sp.toFixed(3));
+      [].forEach.call(st.children, function(s, i){ s.classList.toggle('on', sp > (i / 3) + .02); });
+    });
+  }
+  size(); draw(reduce ? 1 : 0); last = -1; onScroll();
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', function(){ size(); last = -1; onScroll(); });
+  if (document.fonts) document.fonts.ready.then(function(){ size(); last=-1; onScroll(); });
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+
+  document.getElementById('brief').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var f = ev.target;
+    var o = f.querySelector('[name=o]:checked').value;
+    var p = f.querySelector('[name=p]:checked').value;
+    var n = f.n.value.trim();
+    var msg = 'Oi, Makeasy! Preciso de ' + o + ', ' + p + '.' + (n ? ' Meu negócio: ' + n + '.' : '');
+    window.open('https://wa.me/5551997078984?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
