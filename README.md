@@ -1,12 +1,14 @@
-# Makeasy
+# Bamba Design
 
-Site da Makeasy, agência de design, sites e produto digital.
+Site da Bamba Design, agência de criação de sites, redesign de produto e consultoria UX. "Ele é bamba": é muito bom no que faz.
+
+Tema claro (branco e laranja) por padrão e escuro automático quando o celular ou computador da pessoa está no modo escuro. Botões com contraste acessível (laranja #D63F14 com texto branco no claro, botão claro no escuro).
 
 **Conceito:** "Complicado entra. Fácil sai." O topo já diz o que a agência entrega (sites que fazem o cliente chamar no WhatsApp), com botão de orçamento e trabalhos à mostra. Um fio embaraçado com os problemas do cliente se desembaraça sozinho ao abrir a página.
 
 Seções: serviços com antes e depois e botão "Quero esse", promessas, 13 trabalhos do portfólio, experiência em produto (SESI RS, saúde, captação), como funciona, dúvidas frequentes e briefing que abre o WhatsApp. Botão de WhatsApp fixo.
 
-Junta o melhor das duas versões antigas feitas no Manus (agencia-design-estrategia e agencia-makeeasy), refeito do zero, sem template.
+Nasceu como Makeasy, juntando as duas versões antigas feitas no Manus, e foi refeito do zero, sem template. A versão Makeasy está em `src/index.src-v2-makeasy.html`.
 
 **Endereço depois de publicado:** https://vinisvinig.github.io/makeasy/
 
