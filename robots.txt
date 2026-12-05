@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vinisvinig.github.io/makeasy/sitemap.xml

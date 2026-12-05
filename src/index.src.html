@@ -3,11 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Makeasy · A gente pega o complicado e deixa fácil</title>
-<meta name="description" content="Makeasy é uma agência de design e sites. Sites que abrem rápido e explicam o teu negócio em segundos, redesign de produto e consultoria UX.">
-<meta property="og:title" content="Makeasy · Complicado entra. Fácil sai.">
-<meta property="og:description" content="Sites, redesign de produto e consultoria UX para quem quer parar de complicar.">
+<title>Makeasy · Agência de criação de sites, design de produto e UX</title>
+<meta name="description" content="Makeasy é uma agência de criação de sites sob medida, redesign de produto digital e consultoria UX. Sites rápidos, feitos do zero, que levam o cliente direto pro teu WhatsApp. Proposta em até 24h.">
+<link rel="canonical" href="https://vinisvinig.github.io/makeasy/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Makeasy">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Makeasy">
+<meta property="og:url" content="https://vinisvinig.github.io/makeasy/">
+<meta property="og:title" content="Makeasy · Complicado entra. Fácil sai.">
+<meta property="og:description" content="Criação de sites sob medida, redesign de produto e consultoria UX. Sem template, sem WordPress, proposta em até 24h.">
+<meta property="og:image" content="https://vinisvinig.github.io/makeasy/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vinisvinig.github.io/makeasy/og.jpg">
+<!-- google-site-verification: colar aqui a tag do Search Console -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://vinisvinig.github.io/makeasy/#makeasy",
+      "name": "Makeasy",
+      "description": "Agência de criação de sites sob medida, redesign de produto digital e consultoria UX.",
+      "url": "https://vinisvinig.github.io/makeasy/",
+      "image": "https://vinisvinig.github.io/makeasy/og.jpg",
+      "telephone": "+55 51 99707-8984",
+      "areaServed": {"@type": "Country", "name": "Brasil"},
+      "priceRange": "R$ 2.500 a R$ 4.000+",
+      "sameAs": ["https://linkedin.com/in/vinicius-souza-girardi"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Serviços",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Criação de site sob medida"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 2500, "priceCurrency": "BRL"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Redesign de produto digital"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 4000, "priceCurrency": "BRL"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Consultoria UX"}, "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3000, "priceCurrency": "BRL"}}
+        ]
+      }
+    },
+    {"@type": "WebSite", "url": "https://vinisvinig.github.io/makeasy/", "name": "Makeasy", "inLanguage": "pt-BR", "publisher": {"@id": "https://vinisvinig.github.io/makeasy/#makeasy"}}
+  ]
+}
+</script>
 <meta name="theme-color" content="#F3EFE6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2315140F'/%3E%3Cpath d='M12 40c8-22 14 10 22-6s10-14 18 2' stroke='%23FF5B2E' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -112,6 +153,9 @@ section.block{padding:clamp(80px,12vw,150px) 0}
 .card .go svg{width:16px;height:16px}
 .card.wide{grid-column:span 2}
 .card.wide .img{aspect-ratio:16/9.2}
+.card.big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.card.big .img{flex:1;aspect-ratio:auto;min-height:0}
+.card.big h4{font-size:26px}
 .note{margin-top:22px;font-size:14px;color:var(--muted)}
 
 /* CASES */
@@ -174,6 +218,8 @@ footer .logo{color:var(--ink)}
   .services{grid-template-columns:1fr}
   .work{grid-template-columns:repeat(2,1fr)}
   .card.wide{grid-column:span 2}
+  .card.big{grid-row:auto}
+  .card.big .img{aspect-ratio:16/10;flex:none}
   .case{grid-template-columns:1fr;gap:16px}
   .why{grid-template-columns:repeat(2,1fr)}
   .brief{grid-template-columns:1fr}
@@ -189,7 +235,7 @@ footer .logo{color:var(--ink)}
   .chip:nth-of-type(2),.chip:nth-of-type(4){display:none}
   .stage{padding-top:60px}
   .work{grid-template-columns:1fr}
-  .card.wide{grid-column:auto}
+  .card.wide,.card.big{grid-column:auto}
   .psr{grid-template-columns:1fr;gap:14px}
   .case{padding:24px}
   .steps{grid-template-columns:1fr;gap:34px}
@@ -225,7 +271,7 @@ footer .logo{color:var(--ink)}
 <header id="hero">
   <div class="stage">
     <div class="wrap h-top">
-      <p class="kicker">Makeasy · design, sites e produto digital</p>
+      <p class="kicker">Makeasy · agência de criação de sites e design de produto</p>
       <h1 class="display"><span>Complicado</span><span>entra.</span></h1>
     </div>
     <div class="knot" id="knot" aria-hidden="true">
@@ -310,25 +356,29 @@ footer .logo{color:var(--ink)}
       <p>Sites de portfólio feitos do zero, cada um com uma ideia própria. Clica e testa no teu celular.</p>
     </div>
     <div class="work">
-      <a class="card wide fade" href="https://vinisvinig.github.io/lume-estudio/" target="_blank" rel="noopener">
+      <a class="card big fade" href="https://vinisvinig.github.io/polpa-discos/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{polpa}}" alt="Site Polpa" loading="lazy"></div>
+        <div class="meta"><div><h4>Polpa</h4><p>Polpa de frutas · a fruta gira no toca-discos com o scroll</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/picoles-palito/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{palito}}" alt="Site Palito" loading="lazy"></div>
+        <div class="meta"><div><h4>Palito</h4><p>Picolés</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/perfume-nature/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{nature}}" alt="Site Nature perfume" loading="lazy"></div>
+        <div class="meta"><div><h4>Nature</h4><p>Perfume</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/lume-estudio/" target="_blank" rel="noopener">
         <div class="img"><img src="{{lume}}" alt="Site Lume Estúdio" loading="lazy"></div>
-        <div class="meta"><div><h4>Lume Estúdio</h4><p>Estúdio criativo · a lâmpada troca a pergunta pela resposta</p></div><span class="go">{{arrow}}</span></div>
+        <div class="meta"><div><h4>Lume Estúdio</h4><p>Estúdio criativo</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card wide fade" href="https://vinisvinig.github.io/clareira-perfumaria/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{clareira}}" alt="Site Clareira Perfumaria" loading="lazy"></div>
-        <div class="meta"><div><h4>Clareira</h4><p>Perfumaria · uma clareira encantada que muda com o scroll</p></div><span class="go">{{arrow}}</span></div>
+      <a class="card fade" href="https://vinisvinig.github.io/otica-iris/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{iris}}" alt="Site Ótica Íris" loading="lazy"></div>
+        <div class="meta"><div><h4>Íris</h4><p>Ótica</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/clinica-folego/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{folego}}" alt="Site Clínica Fôlego" loading="lazy"></div>
-        <div class="meta"><div><h4>Fôlego</h4><p>Clínica médica</p></div><span class="go">{{arrow}}</span></div>
-      </a>
-      <a class="card fade" href="https://vinisvinig.github.io/clinica-zenite/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{zenite}}" alt="Site Clínica Zênite" loading="lazy"></div>
-        <div class="meta"><div><h4>Zênite</h4><p>Clínica médica</p></div><span class="go">{{arrow}}</span></div>
-      </a>
-      <a class="card fade" href="https://vinisvinig.github.io/advocacia-familia-lemos-ferraz/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{lemos}}" alt="Site Lemos e Ferraz Advocacia" loading="lazy"></div>
-        <div class="meta"><div><h4>Lemos &amp; Ferraz</h4><p>Advocacia de família</p></div><span class="go">{{arrow}}</span></div>
+      <a class="card fade" href="https://vinisvinig.github.io/landing-imobiliaria-varanda/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{varanda}}" alt="Site Varanda Imóveis" loading="lazy"></div>
+        <div class="meta"><div><h4>Varanda</h4><p>Imobiliária</p></div><span class="go">{{arrow}}</span></div>
       </a>
       <a class="card fade" href="https://vinisvinig.github.io/brasa-hamburgueria/" target="_blank" rel="noopener">
         <div class="img"><img src="{{brasa}}" alt="Site Brasa Hamburgueria" loading="lazy"></div>
@@ -341,6 +391,22 @@ footer .logo{color:var(--ink)}
       <a class="card fade" href="https://vinisvinig.github.io/pousada-duna/" target="_blank" rel="noopener">
         <div class="img"><img src="{{duna}}" alt="Site Pousada Duna" loading="lazy"></div>
         <div class="meta"><div><h4>Duna</h4><p>Pousada</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/clinica-zenite/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{zenite}}" alt="Site Clínica Zênite" loading="lazy"></div>
+        <div class="meta"><div><h4>Zênite</h4><p>Clínica médica</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/clareira-perfumaria/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{clareira}}" alt="Site Clareira Perfumaria" loading="lazy"></div>
+        <div class="meta"><div><h4>Clareira</h4><p>Perfumaria</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/advocacia-familia-lemos-ferraz/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{lemos}}" alt="Site Lemos e Ferraz Advocacia" loading="lazy"></div>
+        <div class="meta"><div><h4>Lemos &amp; Ferraz</h4><p>Advocacia de família</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/clinica-folego/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{folego}}" alt="Site Clínica Fôlego" loading="lazy"></div>
+        <div class="meta"><div><h4>Fôlego</h4><p>Clínica médica</p></div><span class="go">{{arrow}}</span></div>
       </a>
     </div>
     <p class="note fade">Marcas criadas para o portfólio. Os sites são de verdade e funcionam.</p>
