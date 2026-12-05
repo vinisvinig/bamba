@@ -2,9 +2,9 @@
 
 Site da Makeasy, agência de design, sites e produto digital.
 
-**Conceito:** "Complicado entra. Fácil sai." No topo, um fio todo embaraçado, com os problemas do cliente pendurados (site que não abre, menu confuso...). Conforme a pessoa rola, os problemas caem, o fio se desembaraça e vira uma linha reta, e aparece "Fácil sai.".
+**Conceito:** "Complicado entra. Fácil sai." O topo já diz o que a agência entrega (sites que fazem o cliente chamar no WhatsApp), com botão de orçamento e trabalhos à mostra. Um fio embaraçado com os problemas do cliente se desembaraça sozinho ao abrir a página.
 
-Seções: serviços com antes e depois (Site que vende, Redesign de produto, Consultoria UX), trabalhos do portfólio, experiência em produto (SESI RS, saúde, captação), como funciona em 3 passos, por que Makeasy e um briefing rápido que abre o WhatsApp com a mensagem pronta.
+Seções: serviços com antes e depois e botão "Quero esse", promessas, 13 trabalhos do portfólio, experiência em produto (SESI RS, saúde, captação), como funciona, dúvidas frequentes e briefing que abre o WhatsApp. Botão de WhatsApp fixo.
 
 Junta o melhor das duas versões antigas feitas no Manus (agencia-design-estrategia e agencia-makeeasy), refeito do zero, sem template.
 
