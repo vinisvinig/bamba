@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vinisvinig.github.io/makeasy/sitemap.xml
+Sitemap: https://vinisvinig.github.io/bamba/sitemap.xml
