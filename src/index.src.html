@@ -156,7 +156,8 @@ section.block{padding:clamp(80px,11vw,140px) 0}
 .svc .price a:hover{background:#000}
 
 /* PORTFÓLIO */
-.work{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.work{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
+.card.big.right{grid-column:3 / span 2}
 .card{text-decoration:none;display:block;border-radius:18px;overflow:hidden;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s}
 .card:hover{transform:translateY(-6px)}
 .card .img{aspect-ratio:16/10;overflow:hidden;background:var(--bg3)}
@@ -242,6 +243,7 @@ footer .logo{color:var(--ink)}
   .stack{display:none}
   .work{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card.big{grid-row:auto}
+  .card.big.right{grid-column:span 2}
   .card.big .img{aspect-ratio:16/10;flex:none}
   .case{grid-template-columns:minmax(0,1fr);gap:16px}
   .steps{grid-template-columns:minmax(0,1fr)}
@@ -313,7 +315,7 @@ footer .logo{color:var(--ink)}
     <span class="chip" data-t=".86"><s>cliente que desiste</s></span>
   </div>
   <div class="wrap proof">
-    <div><strong>13</strong><span>sites no portfólio</span></div>
+    <div><strong>14</strong><span>sites no portfólio</span></div>
     <div><strong>2,5M+</strong><span>usuários impactados em produto</span></div>
     <div><strong>24h</strong><span>pra receber a proposta</span></div>
   </div>
@@ -401,6 +403,10 @@ footer .logo{color:var(--ink)}
       <a class="card fade" href="https://vinisvinig.github.io/perfume-nature/" target="_blank" rel="noopener">
         <div class="img"><img src="{{nature}}" alt="Site Nature perfume" loading="lazy"></div>
         <div class="meta"><div><h4>Nature</h4><p>Perfume</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card big right fade" href="https://vinisvinig.github.io/cookies-fornada/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{fornada}}" alt="Site Fornada Cookies" loading="lazy"></div>
+        <div class="meta"><div><h4>Fornada</h4><p>Cookies · quentinho a cada duas horas</p></div><span class="go">{{arrow}}</span></div>
       </a>
       <a class="card fade" href="https://vinisvinig.github.io/brasa-hamburgueria/" target="_blank" rel="noopener">
         <div class="img"><img src="{{brasa}}" alt="Site Brasa Hamburgueria" loading="lazy"></div>
