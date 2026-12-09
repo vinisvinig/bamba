@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vinisvinig.github.io/bamba/sitemap.xml
+Sitemap: https://bombalo.com.br/sitemap.xml

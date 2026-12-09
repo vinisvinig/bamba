@@ -15,7 +15,7 @@ Seções: serviços com antes e depois e botão "Quero esse", promessas, 13 trab
 
 Nasceu como Makeasy, juntando as duas versões antigas feitas no Manus, passou por Bamba Design e virou Bombalo em dezembro de 2026. Foi refeito do zero, sem template. A versão Makeasy está em `src/index.src-v2-makeasy.html`.
 
-**Endereço depois de publicado:** https://vinisvinig.github.io/bamba/
+**Endereço:** https://bombalo.com.br/ (GitHub Pages com domínio próprio, arquivo `CNAME`). O endereço antigo vinisvinig.github.io/bamba/ redireciona pra cá.
 
 ## Editar
 
