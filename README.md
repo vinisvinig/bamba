@@ -1,8 +1,10 @@
-# Bamba Design
+# Bombalo
 
-Site da Bamba Design, agência de criação de sites, redesign de produto e consultoria UX.
+Site da Bombalo, agência de criação de sites, redesign de produto e consultoria UX.
 
-**Por que Bamba.** A palavra vem do quimbundo, língua de Angola: *mbamba* quer dizer mestre. Chegou ao Brasil com os povos africanos e ganhou a roda de samba e de capoeira. Bamba é quem tem coragem e talento de sobra, o especialista, o craque que faz o difícil parecer fácil, tipo o Ronaldinho Gaúcho com a bola. É isso que a marca promete: originalidade, coragem pra fugir do template e domínio do que faz.
+**Por que Bombalo.** Vem de "bombar": quando um site bomba, o telefone toca, o WhatsApp não para e o negócio cresce. A Bombalo faz site pra isso, sob medida, rápido no celular e pensado pra virar conversa com cliente. O nome é curto, fácil de falar e de lembrar, e soa brasileiro sem ser gíria passageira.
+
+**Logo.** "bombalo" em Clash Display com o primeiro "o" virando uma bola laranja (#FF5B2E) com três faíscas: o momento em que o site bomba. A bola com as faíscas sozinha é o ícone (favicon e foto de perfil).
 
 Tema claro (branco e laranja) por padrão e escuro automático quando o celular ou computador da pessoa está no modo escuro. Botões com contraste acessível (laranja #D63F14 com texto branco no claro, botão claro no escuro).
 
@@ -11,7 +13,7 @@ Tema claro (branco e laranja) por padrão e escuro automático quando o celular 
 
 Seções: serviços com antes e depois e botão "Quero esse", promessas, 13 trabalhos do portfólio, experiência em produto (SESI RS, saúde, captação), como funciona, dúvidas frequentes e briefing que abre o WhatsApp. Botão de WhatsApp fixo.
 
-Nasceu como Makeasy, juntando as duas versões antigas feitas no Manus, e foi refeito do zero, sem template. A versão Makeasy está em `src/index.src-v2-makeasy.html`.
+Nasceu como Makeasy, juntando as duas versões antigas feitas no Manus, passou por Bamba Design e virou Bombalo em dezembro de 2026. Foi refeito do zero, sem template. A versão Makeasy está em `src/index.src-v2-makeasy.html`.
 
 **Endereço depois de publicado:** https://vinisvinig.github.io/bamba/
 
