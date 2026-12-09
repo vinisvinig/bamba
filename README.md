@@ -4,7 +4,7 @@ Site da Bombalo, agência de criação de sites, redesign de produto e consultor
 
 **Por que Bombalo.** Vem de "bombar": quando um site bomba, o telefone toca, o WhatsApp não para e o negócio cresce. A Bombalo faz site pra isso, sob medida, rápido no celular e pensado pra virar conversa com cliente. O nome é curto, fácil de falar e de lembrar, e soa brasileiro sem ser gíria passageira.
 
-**Logo.** "bombalo" em Clash Display com o primeiro "o" virando uma bola laranja (#FF5B2E) com três faíscas: o momento em que o site bomba. A bola com as faíscas sozinha é o ícone (favicon e foto de perfil).
+**Logo.** "bombalo" em Clash Display com o primeiro "o" virando uma bola laranja (#FF5B2E) com três faíscas e uma seta pra cima dentro: o site que bomba e o negócio que cresce. A bola sozinha é o ícone (favicon e foto de perfil).
 
 Tema claro (branco e laranja) por padrão e escuro automático quando o celular ou computador da pessoa está no modo escuro. Botões com contraste acessível (laranja #D63F14 com texto branco no claro, botão claro no escuro).
 

@@ -51,7 +51,7 @@
 </script>
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141413'/%3E%3Ccircle cx='30' cy='38' r='17' fill='%23FF5B2E'/%3E%3Cg stroke='%23FF5B2E' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M26 13 L24 7'/%3E%3Cpath d='M38 15 L41 9'/%3E%3Cpath d='M47 24 L53 20'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141413'/%3E%3Ccircle cx='30' cy='38' r='17' fill='%23FF5B2E'/%3E%3Cpath d='M23 45 L36 32 M28 32 H36 V40' stroke='%23141413' stroke-width='4.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg stroke='%23FF5B2E' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M26 13 L24 7'/%3E%3Cpath d='M38 15 L41 9'/%3E%3Cpath d='M47 24 L53 20'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Clash";src:url({{clash}}) format("woff2");font-weight:200 700;font-display:swap}
 @font-face{font-family:"Figtree";src:url({{figtree}}) format("woff2");font-weight:300 900;font-display:swap}
@@ -88,6 +88,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:16px 0;transition:backgro
 nav.solid{background:var(--navbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:flex;align-items:baseline;font-family:"Clash";font-weight:600;font-size:32px;line-height:1;text-decoration:none;letter-spacing:-.04em}
+.logo .omark .arr{fill:none;stroke:var(--bg);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
 .logo .omark{width:.54em;height:.54em;margin:0 .045em 0 .035em;overflow:visible;flex:none}
 nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
 nav ul a{text-decoration:none;color:var(--muted)}
@@ -273,7 +274,7 @@ footer .logo{color:var(--ink)}
 <nav id="nav">
   <div class="wrap">
     <a class="logo" href="#hero" aria-label="Bombalo, início">
-      <span>b</span><svg class="omark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#FF5B2E"/><g stroke="#FF5B2E" stroke-width="10" stroke-linecap="round"><path d="M39.2 -11.1L35.4 -32.7"/><path d="M71.2 -8.3L78.7 -28.9"/><path d="M97.5 10.1L114.3 -4.0"/></g></svg><span>mbalo</span>
+      <span>b</span><svg class="omark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#FF5B2E"/><path class="arr" d="M30 68L66 32M44 32H66V54"/><g stroke="#FF5B2E" stroke-width="10" stroke-linecap="round"><path d="M39.2 -11.1L35.4 -32.7"/><path d="M71.2 -8.3L78.7 -28.9"/><path d="M97.5 10.1L114.3 -4.0"/></g></svg><span>mbalo</span>
     </a>
     <ul>
       <li><a href="#servicos">Serviços</a></li>
@@ -569,7 +570,7 @@ footer .logo{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#hero"><span>b</span><svg class="omark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#FF5B2E"/><g stroke="#FF5B2E" stroke-width="10" stroke-linecap="round"><path d="M39.2 -11.1L35.4 -32.7"/><path d="M71.2 -8.3L78.7 -28.9"/><path d="M97.5 10.1L114.3 -4.0"/></g></svg><span>mbalo</span></a>
+    <a class="logo" href="#hero"><span>b</span><svg class="omark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#FF5B2E"/><path class="arr" d="M30 68L66 32M44 32H66V54"/><g stroke="#FF5B2E" stroke-width="10" stroke-linecap="round"><path d="M39.2 -11.1L35.4 -32.7"/><path d="M71.2 -8.3L78.7 -28.9"/><path d="M97.5 10.1L114.3 -4.0"/></g></svg><span>mbalo</span></a>
     <span>Site bom é site que bomba. · © 2026 Bombalo</span>
   </div>
 </footer>
