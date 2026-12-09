@@ -11,7 +11,7 @@ Tema claro (branco e laranja) por padrão e escuro automático quando o celular 
 
 **Conceito:** "Complicado entra. Fácil sai." O topo já diz o que a agência entrega (sites que fazem o cliente chamar no WhatsApp), com botão de orçamento e trabalhos à mostra. Um fio embaraçado com os problemas do cliente se desembaraça sozinho ao abrir a página.
 
-Seções: serviços com antes e depois e botão "Quero esse", promessas, 14 trabalhos do portfólio, experiência em produto (SESI RS, saúde, captação), como funciona, dúvidas frequentes e briefing que abre o WhatsApp. Botão de WhatsApp fixo.
+Seções: serviços com antes e depois e botão "Quero esse", promessas, 18 trabalhos do portfólio, experiência em produto (SESI RS, saúde, captação), como funciona, dúvidas frequentes e briefing que abre o WhatsApp. Botão de WhatsApp fixo.
 
 Nasceu como Makeasy, juntando as duas versões antigas feitas no Manus, passou por Bamba Design e virou Bombalo em dezembro de 2026. Foi refeito do zero, sem template. A versão Makeasy está em `src/index.src-v2-makeasy.html`.
 
