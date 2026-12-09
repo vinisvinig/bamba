@@ -172,6 +172,10 @@ section.block{padding:clamp(80px,11vw,140px) 0}
 .card.big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
 .card.big .img{flex:1;aspect-ratio:auto;min-height:0}
 .card.big h4{font-size:26px}
+.work .more{display:none}
+.work.all .more{display:block}
+.all-btn{display:flex;margin:24px auto 0}
+.work.all~.all-btn{display:none}
 .note{margin-top:18px;font-size:14px;color:var(--muted)}
 .mid-cta{margin-top:clamp(40px,6vw,70px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(26px,4vw,40px);border-radius:var(--r);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
 .mid-cta p{font-family:"Clash";font-weight:600;font-size:clamp(26px,3vw,38px);line-height:1.05;max-width:20ch}
@@ -388,6 +392,10 @@ footer .logo{color:var(--ink)}
         <div class="img"><img src="{{varanda}}" alt="Site Varanda Imóveis" loading="lazy"></div>
         <div class="meta"><div><h4>Varanda</h4><p>Imobiliária · casa em destaque com o bairro em volta</p></div><span class="go">{{arrow}}</span></div>
       </a>
+      <a class="card big right fade" href="https://vinisvinig.github.io/cookies-fornada/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{fornada}}" alt="Site Fornada Cookies" loading="lazy"></div>
+        <div class="meta"><div><h4>Fornada</h4><p>Cookies · quentinho a cada duas horas</p></div><span class="go">{{arrow}}</span></div>
+      </a>
       <a class="card fade" href="https://vinisvinig.github.io/pousada-duna/" target="_blank" rel="noopener">
         <div class="img"><img src="{{duna}}" alt="Site Pousada Duna" loading="lazy"></div>
         <div class="meta"><div><h4>Duna</h4><p>Pousada</p></div><span class="go">{{arrow}}</span></div>
@@ -396,51 +404,48 @@ footer .logo{color:var(--ink)}
         <div class="img"><img src="{{navalha}}" alt="Site Barbearia Navalha" loading="lazy"></div>
         <div class="meta"><div><h4>Navalha</h4><p>Barbearia</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/lume-estudio/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{lume}}" alt="Site Lume Estúdio" loading="lazy"></div>
-        <div class="meta"><div><h4>Lume Estúdio</h4><p>Estúdio criativo</p></div><span class="go">{{arrow}}</span></div>
-      </a>
       <a class="card fade" href="https://vinisvinig.github.io/perfume-nature/" target="_blank" rel="noopener">
         <div class="img"><img src="{{nature}}" alt="Site Nature perfume" loading="lazy"></div>
         <div class="meta"><div><h4>Nature</h4><p>Perfume</p></div><span class="go">{{arrow}}</span></div>
-      </a>
-      <a class="card big right fade" href="https://vinisvinig.github.io/cookies-fornada/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{fornada}}" alt="Site Fornada Cookies" loading="lazy"></div>
-        <div class="meta"><div><h4>Fornada</h4><p>Cookies · quentinho a cada duas horas</p></div><span class="go">{{arrow}}</span></div>
       </a>
       <a class="card fade" href="https://vinisvinig.github.io/brasa-hamburgueria/" target="_blank" rel="noopener">
         <div class="img"><img src="{{brasa}}" alt="Site Brasa Hamburgueria" loading="lazy"></div>
         <div class="meta"><div><h4>Brasa</h4><p>Hamburgueria</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/polpa-discos/" target="_blank" rel="noopener">
+      <a class="card more fade" href="https://vinisvinig.github.io/polpa-discos/" target="_blank" rel="noopener">
         <div class="img"><img src="{{polpa}}" alt="Site Polpa" loading="lazy"></div>
         <div class="meta"><div><h4>Polpa</h4><p>Polpa de frutas</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/picoles-palito/" target="_blank" rel="noopener">
+      <a class="card more fade" href="https://vinisvinig.github.io/picoles-palito/" target="_blank" rel="noopener">
         <div class="img"><img src="{{palito}}" alt="Site Palito" loading="lazy"></div>
         <div class="meta"><div><h4>Palito</h4><p>Picolés</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/otica-iris/" target="_blank" rel="noopener">
+      <a class="card more fade" href="https://vinisvinig.github.io/otica-iris/" target="_blank" rel="noopener">
         <div class="img"><img src="{{iris}}" alt="Site Ótica Íris" loading="lazy"></div>
         <div class="meta"><div><h4>Íris</h4><p>Ótica</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/clinica-zenite/" target="_blank" rel="noopener">
+      <a class="card more fade" href="https://vinisvinig.github.io/clinica-zenite/" target="_blank" rel="noopener">
         <div class="img"><img src="{{zenite}}" alt="Site Clínica Zênite" loading="lazy"></div>
         <div class="meta"><div><h4>Zênite</h4><p>Clínica médica</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/clareira-perfumaria/" target="_blank" rel="noopener">
+      <a class="card more fade" href="https://vinisvinig.github.io/clareira-perfumaria/" target="_blank" rel="noopener">
         <div class="img"><img src="{{clareira}}" alt="Site Clareira Perfumaria" loading="lazy"></div>
         <div class="meta"><div><h4>Clareira</h4><p>Perfumaria</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/advocacia-familia-lemos-ferraz/" target="_blank" rel="noopener">
+      <a class="card more fade" href="https://vinisvinig.github.io/advocacia-familia-lemos-ferraz/" target="_blank" rel="noopener">
         <div class="img"><img src="{{lemos}}" alt="Site Lemos e Ferraz Advocacia" loading="lazy"></div>
         <div class="meta"><div><h4>Lemos &amp; Ferraz</h4><p>Advocacia de família</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/clinica-folego/" target="_blank" rel="noopener">
+      <a class="card more fade" href="https://vinisvinig.github.io/lume-estudio/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{lume}}" alt="Site Lume Estúdio" loading="lazy"></div>
+        <div class="meta"><div><h4>Lume Estúdio</h4><p>Estúdio criativo</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card more fade" href="https://vinisvinig.github.io/clinica-folego/" target="_blank" rel="noopener">
         <div class="img"><img src="{{folego}}" alt="Site Clínica Fôlego" loading="lazy"></div>
         <div class="meta"><div><h4>Fôlego</h4><p>Clínica médica</p></div><span class="go">{{arrow}}</span></div>
       </a>
     </div>
+    <button class="btn ghost all-btn" id="allBtn" type="button" aria-expanded="false">Ver todos os cases (14)</button>
     <p class="note fade">Marcas criadas para o portfólio. Os sites são de verdade e funcionam.</p>
     <div class="mid-cta fade">
       <p>Gostou de algum? O teu pode ser o próximo.</p>
@@ -644,6 +649,8 @@ footer .logo{color:var(--ink)}
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
+  const allBtn = document.getElementById('allBtn');
+  allBtn.addEventListener('click', () => { const w = document.querySelector('.work'); w.classList.add('all'); allBtn.setAttribute('aria-expanded','true'); w.querySelectorAll('.more').forEach(c => c.classList.add('in')); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.fade').forEach(el => io.observe(el));
 
