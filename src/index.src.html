@@ -64,7 +64,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @font-face{font-family:"Figtree";src:url({{figtree}}) format("woff2");font-weight:300 900;font-display:swap}
 :root{
   color-scheme:light dark;
-  --bg:#FFFFFF;--bg2:#F6F4EF;--bg3:#ECE8E0;--ink:#141413;--muted:#5F5B52;--line:#E4DFD5;
+  --lead-bg:#FFF1EA;--lead-em:#D63F14;--bg:#FFFFFF;--bg2:#F6F4EF;--bg3:#ECE8E0;--ink:#141413;--muted:#5F5B52;--line:#E4DFD5;
   --orange:#FF5B2E;--orange2:#FF7A52;--dark:#141413;
   --btn:#C93A10;--btn-ink:#FFFFFF;--btn-h:#B0320C;--acc:#C93A10;
   --ghost:#C9C4B8;--soft:#3D3A33;--dim:#D8D3C8;--navbg:rgba(255,255,255,.88);--shadow:rgba(20,20,19,.18);--frame:#E4DFD5;
@@ -72,7 +72,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --r:22px;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#141413;--bg2:#1D1D1B;--bg3:#262624;--ink:#F4F1EA;--muted:#A7A398;--line:#34332F;
+  --lead-bg:#2A1913;--lead-em:#FF7A52;--bg:#141413;--bg2:#1D1D1B;--bg3:#262624;--ink:#F4F1EA;--muted:#A7A398;--line:#34332F;
   --btn:#F4F1EA;--btn-ink:#141413;--btn-h:#FFFFFF;--acc:#FF5B2E;
   --ghost:#5a5850;--soft:#D5D1C6;--dim:#4a4943;--navbg:rgba(20,20,19,.86);--shadow:rgba(0,0,0,.5);--frame:#3a3934;
 }}
@@ -233,7 +233,10 @@ legend{font-weight:800;font-size:15px;margin-bottom:10px}
 .opts input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
 .field{width:100%;font:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--ghost);background:var(--bg2);color:var(--ink)}
 .field:focus{outline:3px solid var(--orange);outline-offset:1px}
-.lead-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4.5vw,52px);border-radius:var(--r);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
+.lead-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4.5vw,52px);border-radius:var(--r);background:var(--lead-bg);box-shadow:inset 0 0 0 2px #FF5B2E}
+.lead-box .kicker{color:var(--acc)}
+.lead-box h2 em{font-style:normal;color:var(--lead-em)}
+.lead-form{background:var(--bg);padding:clamp(20px,3vw,32px);border-radius:22px;box-shadow:0 14px 40px -18px rgba(201,58,16,.45),inset 0 0 0 1.5px rgba(255,91,46,.45)}
 .lead-box h2{font-size:clamp(34px,4.4vw,58px)}
 .lead-box .sub{margin-top:14px}
 .lead-form{display:grid;gap:12px}
@@ -577,7 +580,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <div class="lead-box fade">
       <div>
         <p class="kicker">Análise grátis</p>
-        <h2 class="display">Teu site tá perdendo cliente?</h2>
+        <h2 class="display">Teu site tá <em>perdendo cliente?</em></h2>
         <p class="sub">Deixa teu e-mail e o link do teu site ou Instagram. Eu te mando 3 melhorias pra ele vender mais, sem custo e sem compromisso.</p>
       </div>
       <form class="lead-form" id="leadForm" action="https://formsubmit.co/contato@bombalo.com.br" method="POST">
