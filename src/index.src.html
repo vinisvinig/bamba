@@ -241,29 +241,13 @@ legend{font-weight:800;font-size:15px;margin-bottom:10px}
 .opts input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
 .field{width:100%;font:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px var(--ghost);background:var(--bg2);color:var(--ink)}
 .field:focus{outline:3px solid var(--orange);outline-offset:1px}
-.starter{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(24px,3.5vw,40px);border-radius:var(--r);background:var(--lead-bg);box-shadow:inset 0 0 0 2px #FF5B2E}
-.starter .kicker{color:var(--acc);margin-bottom:10px}
-.starter h3{font-family:"Clash";font-weight:600;font-size:clamp(28px,3vw,42px);line-height:1.02;letter-spacing:-.02em}
-.starter h3 em{font-style:normal;color:var(--acc)}
-.starter p.sub{margin-top:12px;font-size:17px;color:var(--ink)}
-.starter .row{margin-top:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.starter .row strong{font-family:"Clash";font-size:34px;line-height:1}
-.starter .row small{display:block;font-size:13px;color:var(--muted);font-weight:600}
-.starter .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.starter .shots a{display:block;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px -14px rgba(0,0,0,.35);transition:transform .25s}
-.starter .shots a:hover{transform:translateY(-4px)}
-.starter .shots img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
-.starter .shots-cap{grid-column:1/-1;font-size:13px;color:var(--ink);text-align:center}
-@media (max-width:820px){.starter{grid-template-columns:minmax(0,1fr)}}
-.starter .plans{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.starter .plan{position:relative;background:var(--bg);border-radius:18px;padding:18px;box-shadow:inset 0 0 0 1.5px var(--line)}
-.starter .plan.hot{box-shadow:inset 0 0 0 2px #FF5B2E}
-.starter .plan small{display:block;font-size:13px;color:var(--acc);font-weight:700}
-.starter .plan strong{display:block;font-family:"Clash";font-size:32px;line-height:1.1;margin-top:2px}
-.starter .plan strong em{font-style:normal;font-size:16px;font-family:"Figtree";font-weight:700;color:var(--muted);margin-left:2px}
-.starter .plan p{margin-top:8px;font-size:14px;color:var(--ink);line-height:1.45}
-.starter .plan .tag{position:absolute;top:-10px;right:14px;background:#C93A10;color:#FFFFFF;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px}
-@media (max-width:520px){.starter .plans{grid-template-columns:minmax(0,1fr)}}
+.ways-head{margin-top:clamp(50px,7vw,90px);margin-bottom:22px}
+.ways-head h3{font-family:"Clash";font-weight:600;font-size:clamp(28px,3vw,42px);line-height:1.05;letter-spacing:-.02em;max-width:720px}
+.services.ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:820px){.services.ways{grid-template-columns:minmax(0,1fr)}}
+.services.ways .svc:nth-child(1){background:var(--peach)}
+.services.ways .svc:nth-child(2){background:var(--sky)}
+.svc .price strong .mo{font-family:"Figtree";font-size:15px;font-weight:700;margin-left:2px}
 .lead-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4.5vw,52px);border-radius:var(--r);background:var(--lead-bg);box-shadow:inset 0 0 0 2px #FF5B2E}
 .lead-box .kicker{color:var(--acc)}
 .lead-box h2 em{font-style:normal;color:var(--lead-em)}
@@ -421,32 +405,25 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <div class="price"><div><small>a partir de</small><strong>R$ 3.000</strong></div><a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20saber%20sobre%20a%20Consultoria%20UX." target="_blank" rel="noopener">Quero esse</a></div>
       </article>
     </div>
-    <div class="starter fade" id="contratar">
-      <div>
-        <p class="kicker">Duas formas de contratar</p>
-        <h3>Compra o site de uma vez <em>ou paga por mês.</em></h3>
-        <p class="sub">O site é o mesmo: feito do zero, rápido no celular e com o botão do WhatsApp. Muda só o jeito de pagar.</p>
-        <div class="plans">
-          <div class="plan">
-            <small>compra o site</small>
-            <strong>R$ 2.500</strong>
-            <p>A partir de, pagamento único. Domínio e hospedagem por 1 ano e suporte 24/7 no WhatsApp inclusos.</p>
-          </div>
-          <div class="plan hot">
-            <span class="tag">cabe no bolso</span>
-            <small>ou mensalidade</small>
-            <strong>R$ 150<em>/mês</em></strong>
-            <p>A partir de. Enquanto tu paga, o site fica no ar, com domínio, hospedagem e suporte 7 dias por semana no WhatsApp.</p>
-          </div>
-        </div>
-        <a class="btn" href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20saber%20das%20formas%20de%20contratar%20o%20site." target="_blank" rel="noopener" style="margin-top:18px">{{wa}}Quero o meu</a>
-      </div>
-      <div class="shots">
-        <a href="https://vinisvinig.github.io/barbearia-navalha/" target="_blank" rel="noopener"><img src="{{navalha}}" alt="Site Barbearia Navalha" loading="lazy"></a>
-        <a href="https://vinisvinig.github.io/landing-advocacia-amparo/" target="_blank" rel="noopener"><img src="{{amparo}}" alt="Site Amparo Advocacia" loading="lazy"></a>
-        <a href="https://vinisvinig.github.io/otica-iris/" target="_blank" rel="noopener"><img src="{{iris}}" alt="Site Ótica Íris" loading="lazy"></a>
-        <p class="shots-cap">Com resultado assim. Toca pra ver no ar.</p>
-      </div>
+    <div class="ways-head fade">
+      <p class="kicker">Duas formas de contratar o site</p>
+      <h3>Compra de uma vez ou paga por mês. O site é o mesmo.</h3>
+    </div>
+    <div class="services ways">
+      <article class="svc fade">
+        <span class="n">Forma 1</span>
+        <h3>Compra o site</h3>
+        <div class="ba"><div>Tu paga uma vez e o site é teu. Domínio e hospedagem do primeiro ano já vêm junto.</div></div>
+        <ul><li>Pagamento único</li><li>Domínio 1 ano</li><li>Hospedagem 1 ano</li><li>Suporte 24/7</li></ul>
+        <div class="price"><div><small>a partir de</small><strong>R$ 2.500</strong></div><a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20saber%20mais%20sobre%20comprar%20o%20site." target="_blank" rel="noopener">Saiba mais</a></div>
+      </article>
+      <article class="svc fade">
+        <span class="n">Forma 2</span>
+        <h3>Mensalidade</h3>
+        <div class="ba"><div>Tu paga por mês e o site fica no ar enquanto o plano estiver ativo. Sem pagar tudo de uma vez.</div></div>
+        <ul><li>Domínio incluso</li><li>Hospedagem inclusa</li><li>Suporte 7 dias por semana, das 8h às 20h</li></ul>
+        <div class="price"><div><small>a partir de</small><strong>R$ 150<span class="mo">/mês</span></strong></div><a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20saber%20mais%20sobre%20a%20mensalidade%20do%20site." target="_blank" rel="noopener">Saiba mais</a></div>
+      </article>
     </div>
   </div>
 </section>
@@ -454,7 +431,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <section id="promessas">
   <div class="wrap promises" id="promises">
     <p>A gente entrega no prazo.</p>
-    <p>A gente não some.</p>
+    <p>A gente fica do teu lado do início ao fim.</p>
     <p>A gente responde no mesmo dia.</p>
   </div>
 </section>
@@ -485,6 +462,10 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <div class="img"><img src="{{fornada}}" alt="Site Fornada Cookies" loading="lazy"></div>
         <div class="meta"><div><h4>Fornada</h4><p>Cookies · quentinho a cada duas horas</p></div><span class="go">{{arrow}}</span></div>
       </a>
+      <a class="card fade" href="https://vinisvinig.github.io/barbearia-navalha/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{navalha}}" alt="Site Barbearia Navalha" loading="lazy"></div>
+        <div class="meta"><div><h4>Navalha</h4><p>Barbearia</p></div><span class="go">{{arrow}}</span></div>
+      </a>
       <a class="card fade" href="https://vinisvinig.github.io/picoles-palito/" target="_blank" rel="noopener">
         <div class="img"><img src="{{palito}}" alt="Site Palito" loading="lazy"></div>
         <div class="meta"><div><h4>Palito</h4><p>Picolés</p></div><span class="go">{{arrow}}</span></div>
@@ -493,33 +474,29 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <div class="img"><img src="{{varanda}}" alt="Site Varanda Imóveis" loading="lazy"></div>
         <div class="meta"><div><h4>Varanda</h4><p>Imobiliária</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/lume-estudio/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{lume}}" alt="Site Lume Estúdio" loading="lazy"></div>
-        <div class="meta"><div><h4>Lume Estúdio</h4><p>Estúdio criativo</p></div><span class="go">{{arrow}}</span></div>
-      </a>
-      <a class="card fade" href="https://vinisvinig.github.io/polpa-discos/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{polpa}}" alt="Site Polpa" loading="lazy"></div>
-        <div class="meta"><div><h4>Polpa</h4><p>Polpa de frutas</p></div><span class="go">{{arrow}}</span></div>
-      </a>
-      <a class="card fade" href="https://vinisvinig.github.io/brasa-hamburgueria/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{brasa}}" alt="Site Brasa Hamburgueria" loading="lazy"></div>
-        <div class="meta"><div><h4>Brasa</h4><p>Hamburgueria</p></div><span class="go">{{arrow}}</span></div>
-      </a>
-      <a class="card more fade" href="https://vinisvinig.github.io/clinica-zenite/" target="_blank" rel="noopener">
+      <a class="card fade" href="https://vinisvinig.github.io/clinica-zenite/" target="_blank" rel="noopener">
         <div class="img"><img src="{{zenite}}" alt="Site Clínica Zênite" loading="lazy"></div>
         <div class="meta"><div><h4>Zênite</h4><p>Clínica médica</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card more fade" href="https://vinisvinig.github.io/sol-e-lua-imbe/" target="_blank" rel="noopener">
+      <a class="card fade" href="https://vinisvinig.github.io/sol-e-lua-imbe/" target="_blank" rel="noopener">
         <div class="img"><img src="{{solelua}}" alt="Site Pousada Sol e Lua Imbé" loading="lazy"></div>
         <div class="meta"><div><h4>Sol &amp; Lua</h4><p>Pousada em Imbé, RS</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card more fade" href="https://vinisvinig.github.io/lume-estudio/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{lume}}" alt="Site Lume Estúdio" loading="lazy"></div>
+        <div class="meta"><div><h4>Lume Estúdio</h4><p>Estúdio criativo</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card more fade" href="https://vinisvinig.github.io/brasa-hamburgueria/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{brasa}}" alt="Site Brasa Hamburgueria" loading="lazy"></div>
+        <div class="meta"><div><h4>Brasa</h4><p>Hamburgueria</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card more fade" href="https://vinisvinig.github.io/polpa-discos/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{polpa}}" alt="Site Polpa" loading="lazy"></div>
+        <div class="meta"><div><h4>Polpa</h4><p>Polpa de frutas</p></div><span class="go">{{arrow}}</span></div>
       </a>
       <a class="card more fade" href="https://vinisvinig.github.io/perfume-nature/" target="_blank" rel="noopener">
         <div class="img"><img src="{{nature}}" alt="Site Nature perfume" loading="lazy"></div>
         <div class="meta"><div><h4>Nature</h4><p>Perfume</p></div><span class="go">{{arrow}}</span></div>
-      </a>
-      <a class="card more fade" href="https://vinisvinig.github.io/barbearia-navalha/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{navalha}}" alt="Site Barbearia Navalha" loading="lazy"></div>
-        <div class="meta"><div><h4>Navalha</h4><p>Barbearia</p></div><span class="go">{{arrow}}</span></div>
       </a>
       <a class="card more fade" href="https://vinisvinig.github.io/otica-iris/" target="_blank" rel="noopener">
         <div class="img"><img src="{{iris}}" alt="Site Ótica Íris" loading="lazy"></div>
