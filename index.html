@@ -80,8 +80,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --r:22px;
 }
 @media (prefers-color-scheme:dark){:root{
-  --lead-bg:#2A1913;--lead-em:#FF7A52;--bg:#141413;--bg2:#1D1D1B;--bg3:#262624;--ink:#F4F1EA;--muted:#A7A398;--line:#34332F;
-  --btn:#F4F1EA;--btn-ink:#141413;--btn-h:#FFFFFF;--acc:#FF7A52;--pill:#FF5B2E;--pill-ink:#141413;
+  --lead-bg:#2A1913;--lead-em:#FF5B2E;--bg:#141413;--bg2:#1D1D1B;--bg3:#262624;--ink:#F4F1EA;--muted:#A7A398;--line:#34332F;
+  --btn:#F4F1EA;--btn-ink:#141413;--btn-h:#FFFFFF;--acc:#FF5B2E;--pill:#FF5B2E;--pill-ink:#141413;
   --ghost:#5a5850;--soft:#D5D1C6;--dim:#4a4943;--navbg:rgba(20,20,19,.86);--shadow:rgba(0,0,0,.5);--frame:#3a3934;
 }}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -213,7 +213,7 @@ section.block{padding:clamp(80px,11vw,140px) 0}
 .step .free{margin-top:auto;font-size:14px;font-weight:700;color:var(--ink)}
 
 /* FAQ */
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 details{border-radius:18px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
 summary{list-style:none;cursor:pointer;padding:22px 24px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
 summary::-webkit-details-marker{display:none}
@@ -243,9 +243,10 @@ legend{font-weight:800;font-size:15px;margin-bottom:10px}
 .field:focus{outline:3px solid var(--orange);outline-offset:1px}
 .ways-head{margin-top:clamp(50px,7vw,90px);margin-bottom:22px}
 .ways-head h3{font-family:"Clash";font-weight:600;font-size:clamp(28px,3vw,42px);line-height:1.05;letter-spacing:-.02em;max-width:720px}
-.services.ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+.services.ways{grid-template-columns:minmax(0,1fr)}
 @media (max-width:820px){.services.ways{grid-template-columns:minmax(0,1fr)}}
 .services.ways .svc:nth-child(1){background:var(--peach)}
+@media (min-width:821px){.services.ways .svc{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}.services.ways .svc .n,.services.ways .svc h3{grid-column:1}.services.ways .svc .ba{grid-column:2;grid-row:1/3}.services.ways .svc ul{grid-column:1}.services.ways .svc .price{grid-column:2;grid-row:3}}
 .services.ways .svc:nth-child(2){background:var(--sky)}
 .svc .price strong .mo{font-family:"Figtree";font-size:15px;font-weight:700;margin-left:2px}
 h2 .hl{font-style:normal;color:var(--acc)}
@@ -267,21 +268,25 @@ h2 .hl{font-style:normal;color:var(--acc)}
 .bomba{padding:clamp(70px,10vw,140px) 0;text-align:center}
 .bomba p{font-family:"Clash";font-weight:600;font-size:clamp(44px,8.4vw,128px);line-height:.98;letter-spacing:-.03em}
 .bomba em{font-style:normal;color:var(--acc)}
-.lead-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4.5vw,52px);border-radius:var(--r);background:var(--lead-bg);box-shadow:inset 0 0 0 2px #FF5B2E}
-.lead-box .kicker{color:var(--acc)}
-.lead-box h2 em{font-style:normal;color:var(--lead-em)}
-.lead-form{background:var(--bg);padding:clamp(20px,3vw,32px);border-radius:22px;box-shadow:0 14px 40px -18px rgba(201,58,16,.45),inset 0 0 0 1.5px rgba(255,91,46,.45)}
+.lead-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4.5vw,52px);border-radius:var(--r);background:var(--lilac);color:var(--dark)}
+.lead-box .kicker{color:var(--dark)}
+.lead-box h2 em{font-style:normal;color:#B8340C}
+.lead-form{background:#FFFFFF;color:var(--dark);padding:clamp(20px,3vw,32px);border-radius:22px;box-shadow:inset 0 0 0 1.5px var(--dark)}
+.lead-form .field{background:#F6F4EF;color:var(--dark);box-shadow:inset 0 0 0 1.5px #CFC9BD}
+.lead-form .field::placeholder{color:#8A857A}
+.lead-form .btn{background:var(--dark);color:#fff}.lead-form .btn:hover{background:#000}
+.lead-box h2{color:var(--dark)}
 .lead-box h2{font-size:clamp(34px,4.4vw,58px)}
 .lead-box .sub{margin-top:14px}
 .lead-form{display:grid;gap:14px}
 .lead-form .fld{display:grid;gap:6px}
-.lead-form label{font-size:14px;font-weight:700;color:var(--ink)}
-.lead-form label span{font-weight:600;color:var(--muted)}
+.lead-form label{font-size:14px;font-weight:700;color:var(--dark)}
+.lead-form label span{font-weight:600;color:#5F5B52}
 .lead-form .btn{width:100%}
-.lead-box .sub{color:var(--ink)}
+.lead-box .sub{color:var(--dark)}
 .lead-form .hp{position:absolute;left:-9999px}
-.lead-form .ok{font-weight:700;color:var(--acc)}
-.lead-form .tiny{font-size:13.5px;color:var(--muted);text-align:center;margin-top:0}
+.lead-form .ok{font-weight:700;color:var(--dark)}
+.lead-form .tiny{font-size:13.5px;color:#5F5B52;text-align:center;margin-top:0}
 @media (max-width:820px){.lead-box{grid-template-columns:minmax(0,1fr)}}
 form .btn{width:100%;padding:18px}
 form .tiny{font-size:13px;color:var(--muted);text-align:center;margin-top:-10px}
@@ -429,23 +434,16 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       </article>
     </div>
     <div class="ways-head fade">
-      <p class="kicker">Duas formas de contratar o site</p>
-      <h3>Compra de uma vez ou paga por mês. O site é o mesmo.</h3>
+      <p class="kicker">Site por mensalidade</p>
+      <h3>Prefere não pagar tudo de uma vez? Tem plano mensal.</h3>
     </div>
     <div class="services ways">
       <article class="svc fade">
-        <span class="n">Forma 1</span>
-        <h3>Compra o site</h3>
-        <div class="ba"><div>Tu paga uma vez e o site é teu. Domínio e hospedagem do primeiro ano já vêm junto.</div></div>
-        <ul><li>Pagamento único</li><li>Domínio 1 ano</li><li>Hospedagem 1 ano</li><li>Suporte 24/7</li></ul>
-        <div class="price"><div><small>a partir de</small><strong>R$ 2.500</strong></div><a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20saber%20mais%20sobre%20comprar%20o%20site." target="_blank" rel="noopener">Saiba mais</a></div>
-      </article>
-      <article class="svc fade">
-        <span class="n">Forma 2</span>
-        <h3>Mensalidade</h3>
-        <div class="ba"><div>Tu paga por mês e o site fica no ar enquanto o plano estiver ativo. Sem pagar tudo de uma vez.</div></div>
+        <span class="n">Plano mensal</span>
+        <h3>Site por mensalidade</h3>
+        <div class="ba"><div>Tu paga por mês e o site fica no ar enquanto o plano estiver ativo. Domínio, hospedagem e suporte já vêm junto.</div></div>
         <ul><li>Domínio incluso</li><li>Hospedagem inclusa</li><li>Suporte 7 dias por semana, das 8h às 20h</li></ul>
-        <div class="price"><div><small>a partir de</small><strong>R$ 150<span class="mo">/mês</span></strong></div><a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20saber%20mais%20sobre%20a%20mensalidade%20do%20site." target="_blank" rel="noopener">Saiba mais</a></div>
+        <div class="price"><div><small>a partir de</small><strong>R$ 150<span class="mo">/mês</span></strong></div><a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20saber%20mais%20sobre%20o%20site%20por%20mensalidade." target="_blank" rel="noopener">Saiba mais</a></div>
       </article>
     </div>
   </div>
@@ -454,7 +452,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <section id="promessas">
   <div class="wrap promises" id="promises">
     <p>A gente entrega no prazo.</p>
-    <p>A gente fica do teu lado do início ao fim.</p>
+    <p>Tu acompanha o processo do início ao fim.</p>
     <p>A gente responde no mesmo dia.</p>
   </div>
 </section>
@@ -615,7 +613,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       <p class="track-cap">É assim que tu acompanha teu projeto:</p>
       <ol class="track-line">
         <li class="done"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Proposta aceita</b><small>Concluído</small></li>
-        <li class="now"><span class="dot">2</span><b>Em desenvolvimento</b><small class="here">Tu tá aqui</small></li>
+        <li class="now"><span class="dot">2</span><b>Em desenvolvimento</b><small class="here">Estamos aqui</small></li>
         <li><span class="dot">3</span><b>Site no ar</b><small>Hospedado e funcionando</small></li>
       </ol>
     </div>
