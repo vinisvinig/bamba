@@ -74,14 +74,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   color-scheme:light dark;
   --lead-bg:#FFF1EA;--lead-em:#D63F14;--bg:#FFFFFF;--bg2:#F6F4EF;--bg3:#ECE8E0;--ink:#141413;--muted:#5F5B52;--line:#E4DFD5;
   --orange:#FF5B2E;--orange2:#FF7A52;--dark:#141413;
-  --btn:#C93A10;--btn-ink:#FFFFFF;--btn-h:#B0320C;--acc:#C93A10;
+  --btn:#C93A10;--btn-ink:#FFFFFF;--btn-h:#B0320C;--acc:#C93A10;--pill:#C93A10;--pill-ink:#FFFFFF;
   --ghost:#C9C4B8;--soft:#3D3A33;--dim:#D8D3C8;--navbg:rgba(255,255,255,.88);--shadow:rgba(20,20,19,.18);--frame:#E4DFD5;
   --lilac:#CFC2FF;--peach:#FFD5B5;--sky:#C2E4F3;
   --r:22px;
 }
 @media (prefers-color-scheme:dark){:root{
   --lead-bg:#2A1913;--lead-em:#FF7A52;--bg:#141413;--bg2:#1D1D1B;--bg3:#262624;--ink:#F4F1EA;--muted:#A7A398;--line:#34332F;
-  --btn:#F4F1EA;--btn-ink:#141413;--btn-h:#FFFFFF;--acc:#FF5B2E;
+  --btn:#F4F1EA;--btn-ink:#141413;--btn-h:#FFFFFF;--acc:#FF7A52;--pill:#FF5B2E;--pill-ink:#141413;
   --ghost:#5a5850;--soft:#D5D1C6;--dim:#4a4943;--navbg:rgba(20,20,19,.86);--shadow:rgba(0,0,0,.5);--frame:#3a3934;
 }}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -121,7 +121,7 @@ nav .btn{padding:11px 20px;font-size:14.5px;min-height:0}
 .stack a:nth-child(2){right:0;top:22%;transform:rotate(5deg)}
 .stack a:nth-child(3){left:10%;bottom:2%;transform:rotate(-2deg)}
 .stack a:hover{transform:rotate(0) scale(1.04);z-index:3}
-.stack .tag{position:absolute;right:4%;bottom:8%;z-index:4;background:#C93A10;color:#FFFFFF;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;transform:rotate(-4deg)}
+.stack .tag{position:absolute;right:4%;bottom:8%;z-index:4;background:var(--pill);color:var(--pill-ink);font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;transform:rotate(-4deg)}
 #hero h1 em{font-style:normal;color:var(--acc)}
 .sub{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:560px;margin-top:24px}
 .sub b{color:var(--ink);font-weight:700}
@@ -207,7 +207,7 @@ section.block{padding:clamp(80px,11vw,140px) 0}
 /* PASSOS */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .step{padding:30px;border-radius:var(--r);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:14px}
-.step .when{align-self:flex-start;font-size:13px;font-weight:800;color:#FFFFFF;background:#C93A10;padding:6px 12px;border-radius:999px}
+.step .when{align-self:flex-start;font-size:13px;font-weight:800;color:var(--pill-ink);background:var(--pill);padding:6px 12px;border-radius:999px}
 .step h3{font-family:"Clash";font-weight:600;font-size:30px;line-height:1.05}
 .step p{color:var(--muted)}
 .step .free{margin-top:auto;font-size:14px;font-weight:700;color:var(--ink)}
@@ -248,18 +248,41 @@ legend{font-weight:800;font-size:15px;margin-bottom:10px}
 .services.ways .svc:nth-child(1){background:var(--peach)}
 .services.ways .svc:nth-child(2){background:var(--sky)}
 .svc .price strong .mo{font-family:"Figtree";font-size:15px;font-weight:700;margin-left:2px}
+h2 .hl{font-style:normal;color:var(--acc)}
+.track{margin-top:18px;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
+.track-cap{font-weight:700;margin-bottom:22px}
+.track-line{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.track-line::before{content:"";position:absolute;top:22px;left:16.66%;right:16.66%;height:3px;background:linear-gradient(90deg,var(--pill) 0 50%,var(--line) 50% 100%);border-radius:3px}
+.track-line li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative}
+.track-line .dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--bg);color:var(--muted);box-shadow:inset 0 0 0 2px var(--line);margin-bottom:8px;position:relative}
+.track-line .done .dot{background:var(--pill);color:var(--pill-ink);box-shadow:none}
+.track-line .done svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.track-line .now .dot{color:var(--ink);box-shadow:inset 0 0 0 2px var(--pill)}
+.track-line .now .dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px dashed var(--pill);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.track-line .now .dot::after{animation:none}}
+.track-line b{font-size:15.5px}
+.track-line small{font-size:13px;color:var(--muted);font-weight:600}
+.track-line small.here{color:var(--pill-ink);background:var(--pill);padding:3px 10px;border-radius:999px;font-weight:800}
+.bomba{padding:clamp(70px,10vw,140px) 0;text-align:center}
+.bomba p{font-family:"Clash";font-weight:600;font-size:clamp(44px,8.4vw,128px);line-height:.98;letter-spacing:-.03em}
+.bomba em{font-style:normal;color:var(--acc)}
 .lead-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4.5vw,52px);border-radius:var(--r);background:var(--lead-bg);box-shadow:inset 0 0 0 2px #FF5B2E}
 .lead-box .kicker{color:var(--acc)}
 .lead-box h2 em{font-style:normal;color:var(--lead-em)}
 .lead-form{background:var(--bg);padding:clamp(20px,3vw,32px);border-radius:22px;box-shadow:0 14px 40px -18px rgba(201,58,16,.45),inset 0 0 0 1.5px rgba(255,91,46,.45)}
 .lead-box h2{font-size:clamp(34px,4.4vw,58px)}
 .lead-box .sub{margin-top:14px}
-.lead-form{display:grid;gap:12px}
-.lead-form .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.lead-form{display:grid;gap:14px}
+.lead-form .fld{display:grid;gap:6px}
+.lead-form label{font-size:14px;font-weight:700;color:var(--ink)}
+.lead-form label span{font-weight:600;color:var(--muted)}
+.lead-form .btn{width:100%}
+.lead-box .sub{color:var(--ink)}
 .lead-form .hp{position:absolute;left:-9999px}
 .lead-form .ok{font-weight:700;color:var(--acc)}
-.lead-form .tiny{font-size:13.5px;color:var(--muted)}
-@media (max-width:820px){.lead-box{grid-template-columns:minmax(0,1fr)}.lead-form .row{grid-template-columns:minmax(0,1fr)}}
+.lead-form .tiny{font-size:13.5px;color:var(--muted);text-align:center;margin-top:0}
+@media (max-width:820px){.lead-box{grid-template-columns:minmax(0,1fr)}}
 form .btn{width:100%;padding:18px}
 form .tiny{font-size:13px;color:var(--muted);text-align:center;margin-top:-10px}
 
@@ -458,17 +481,13 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <div class="img"><img src="{{lemos}}" alt="Site Lemos e Ferraz Advocacia" loading="lazy"></div>
         <div class="meta"><div><h4>Lemos &amp; Ferraz</h4><p>Advocacia de família</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/cookies-fornada/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{fornada}}" alt="Site Fornada Cookies" loading="lazy"></div>
-        <div class="meta"><div><h4>Fornada</h4><p>Cookies · quentinho a cada duas horas</p></div><span class="go">{{arrow}}</span></div>
-      </a>
       <a class="card fade" href="https://vinisvinig.github.io/barbearia-navalha/" target="_blank" rel="noopener">
         <div class="img"><img src="{{navalha}}" alt="Site Barbearia Navalha" loading="lazy"></div>
         <div class="meta"><div><h4>Navalha</h4><p>Barbearia</p></div><span class="go">{{arrow}}</span></div>
       </a>
-      <a class="card fade" href="https://vinisvinig.github.io/picoles-palito/" target="_blank" rel="noopener">
-        <div class="img"><img src="{{palito}}" alt="Site Palito" loading="lazy"></div>
-        <div class="meta"><div><h4>Palito</h4><p>Picolés</p></div><span class="go">{{arrow}}</span></div>
+      <a class="card fade" href="https://vinisvinig.github.io/cookies-fornada/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{fornada}}" alt="Site Fornada Cookies" loading="lazy"></div>
+        <div class="meta"><div><h4>Fornada</h4><p>Cookies · quentinho a cada duas horas</p></div><span class="go">{{arrow}}</span></div>
       </a>
       <a class="card fade" href="https://vinisvinig.github.io/landing-imobiliaria-varanda/" target="_blank" rel="noopener">
         <div class="img"><img src="{{varanda}}" alt="Site Varanda Imóveis" loading="lazy"></div>
@@ -481,6 +500,10 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       <a class="card fade" href="https://vinisvinig.github.io/sol-e-lua-imbe/" target="_blank" rel="noopener">
         <div class="img"><img src="{{solelua}}" alt="Site Pousada Sol e Lua Imbé" loading="lazy"></div>
         <div class="meta"><div><h4>Sol &amp; Lua</h4><p>Pousada em Imbé, RS</p></div><span class="go">{{arrow}}</span></div>
+      </a>
+      <a class="card fade" href="https://vinisvinig.github.io/picoles-palito/" target="_blank" rel="noopener">
+        <div class="img"><img src="{{palito}}" alt="Site Palito" loading="lazy"></div>
+        <div class="meta"><div><h4>Palito</h4><p>Picolés</p></div><span class="go">{{arrow}}</span></div>
       </a>
       <a class="card more fade" href="https://vinisvinig.github.io/lume-estudio/" target="_blank" rel="noopener">
         <div class="img"><img src="{{lume}}" alt="Site Lume Estúdio" loading="lazy"></div>
@@ -580,13 +603,21 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <div class="head fade">
       <div>
         <p class="kicker">Como funciona</p>
-        <h2 class="display">Do primeiro oi ao site no ar.</h2>
+        <h2 class="display">Do primeiro <em class="hl">oi</em> ao <em class="hl" style="white-space:nowrap">site no ar</em>.</h2>
       </div>
     </div>
     <div class="steps">
-      <div class="step fade"><span class="when">Hoje</span><h3>Conversa de 15 minutos</h3><p>Tu conta o que precisa pelo WhatsApp ou pelo briefing aqui embaixo.</p><span class="free">Sem custo</span></div>
-      <div class="step fade"><span class="when">Em até 24h</span><h3>Proposta fechada</h3><p>Escopo, prazo e valor por escrito. Sem letra miúda e sem surpresa no final.</p><span class="free">Sem compromisso</span></div>
-      <div class="step fade"><span class="when">Na entrega</span><h3>Site no ar</h3><p>Tu acompanha cada etapa, pede ajustes e recebe tudo publicado e funcionando.</p><span class="free">Ajustes inclusos</span></div>
+      <div class="step fade"><span class="when">Hoje</span><h3>Conversa rápida</h3><p>Uma call de 15 minutos ou tu manda o que precisa pelo WhatsApp. Com isso a gente monta tua proposta em até 24h.</p><span class="free">Sem custo</span></div>
+      <div class="step fade"><span class="when">Em até 24h</span><h3>Proposta na mão</h3><p>Escopo, prazo e valor por escrito. Sem letra miúda e sem surpresa no final. Tu aceita e a gente começa.</p><span class="free">Sem compromisso</span></div>
+      <div class="step fade"><span class="when">Na entrega</span><h3>Site no ar</h3><p>Tu acompanha cada etapa e recebe nosso retorno durante todo o processo. No fim, o site sai publicado e funcionando.</p><span class="free">Ajustes inclusos</span></div>
+    </div>
+    <div class="track fade" aria-label="Exemplo de acompanhamento do projeto">
+      <p class="track-cap">É assim que tu acompanha teu projeto:</p>
+      <ol class="track-line">
+        <li class="done"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Proposta aceita</b><small>Concluído</small></li>
+        <li class="now"><span class="dot">2</span><b>Em desenvolvimento</b><small class="here">Tu tá aqui</small></li>
+        <li><span class="dot">3</span><b>Site no ar</b><small>Hospedado e funcionando</small></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -600,12 +631,12 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       </div>
     </div>
     <div class="faq">
-      <details class="fade"><summary>Quanto custa um site?</summary><p>Sites começam em R$ 2.500. O valor final depende do tamanho e do que o site precisa fazer, e vem fechado na proposta, sem surpresa depois.</p></details>
-      <details class="fade"><summary>Quanto tempo leva?</summary><p>Depende do projeto. O prazo vem por escrito na proposta, e a gente cumpre.</p></details>
-      <details class="fade"><summary>Vocês usam template ou WordPress?</summary><p>Não. Todo site é desenhado e programado do zero, por isso abre rápido e não quebra com atualização de plugin.</p></details>
-      <details class="fade"><summary>Preciso pagar hospedagem?</summary><p>Na maioria dos casos, não. O site pode ficar hospedado de graça e tu só paga o domínio (o endereço .com.br), que custa pouco por ano.</p></details>
-      <details class="fade"><summary>E se eu quiser mudar algo depois?</summary><p>Os ajustes da entrega estão inclusos. Depois disso, é só chamar no WhatsApp e a gente combina.</p></details>
-      <details class="fade"><summary>O site aparece no Google?</summary><p>Sim. Todo site sai com SEO técnico pronto e a gente cadastra no Google Search Console pra começar a aparecer nas buscas.</p></details>
+      <details class="fade"><summary>Quanto custa um site?</summary><p>Depende do objetivo. Uma página simples começa em R$ 400 e um projeto grande pode passar de R$ 40 mil. Sites completos como os do portfólio começam em R$ 2.500. A ideia é qualidade de agência com preço justo, e o valor vem fechado na proposta.</p></details>
+      <details class="fade"><summary>Quanto tempo leva?</summary><p>Depende do tamanho do projeto. O prazo vem por escrito na proposta, e a gente entrega no prazo.</p></details>
+      <details class="fade"><summary>Vocês usam template ou WordPress?</summary><p>Não. Todo site é desenhado e programado do zero. Por isso ele abre mais rápido, fica com a tua cara e não tem plugin pra quebrar ou derrubar o site justo quando tu mais precisa.</p></details>
+      <details class="fade"><summary>Preciso pagar hospedagem?</summary><p>Na maioria dos casos, não: o site fica hospedado de graça. O domínio (o teu endereço .com.br) do primeiro ano já vem incluso na proposta. Depois disso, ele custa pouco, uns R$ 40 por ano.</p></details>
+      <details class="fade"><summary>E se eu quiser mudar algo depois?</summary><p>Ajustes depois da entrega estão inclusos, e a quantidade vem definida na proposta. Passou disso, é só chamar no WhatsApp que a gente combina.</p></details>
+      <details class="fade"><summary>O site aparece no Google?</summary><p>Sim. Todo site sai com SEO técnico avançado e a gente cadastra no Google Search Console pra ele começar a aparecer nas buscas.</p></details>
     </div>
   </div>
 </section>
@@ -615,24 +646,28 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <div class="lead-box fade">
       <div>
         <p class="kicker">Análise grátis</p>
-        <h2 class="display">Teu site tá <em>perdendo cliente?</em></h2>
-        <p class="sub">Deixa teu e-mail e o link do teu site ou Instagram. Eu te mando 3 melhorias pra ele vender mais, sem custo e sem compromisso.</p>
+        <h2 class="display">Teu site pode estar <em>perdendo clientes.</em></h2>
+        <p class="sub">Deixa teu e-mail ou rede social. Eu analiso e te mando 3 melhorias pra ele vender mais, sem custo e sem compromisso. Aí tu vê se vale a pena.</p>
       </div>
-      <form class="lead-form" id="leadForm" action="https://api.web3forms.com/submit" method="POST">
+      <form class="lead-form" id="leadForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <input type="hidden" name="access_key" value="07ca5ae8-1a97-4d30-8b7c-f5927f7b857b">
         <input type="hidden" name="subject" value="Novo lead no site Bombalo (análise grátis)">
         <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label for="lemail" class="kicker" style="margin:0">Teu e-mail</label>
-        <input class="field" id="lemail" type="email" name="email" required placeholder="voce@seunegocio.com.br" autocomplete="email">
-        <label for="lsite" class="kicker" style="margin:0">Site ou Instagram (opcional)</label>
-        <div class="row">
-          <input class="field" id="lsite" name="site" placeholder="Ex.: @suamarca ou seusite.com.br" maxlength="200">
-          <button class="btn" type="submit">Quero a análise</button>
-        </div>
-        <p class="tiny" id="leadMsg" role="status">Resposta em até 2 dias úteis, pelo contato@bombalo.com.br. Sem spam.</p>
+        <div class="fld"><label for="lcont">E-mail ou rede social</label>
+        <input class="field" id="lcont" name="contato" required placeholder="voce@email.com ou @teuperfil" maxlength="200" autocomplete="email"></div>
+        <div class="fld"><label for="lsite">Link do teu site <span>(opcional)</span></label>
+        <input class="field" id="lsite" name="site" placeholder="teusite.com.br" maxlength="200" inputmode="url"></div>
+        <div class="fld"><label for="ltel">WhatsApp <span>(opcional)</span></label>
+        <input class="field" id="ltel" name="whatsapp" type="tel" placeholder="(51) 99999-9999" maxlength="30" autocomplete="tel"></div>
+        <button class="btn" type="submit">Quero minha análise grátis</button>
+        <p class="tiny" id="leadMsg" role="status">Resposta em até 48 horas. Sem spam, a gente também odeia.</p>
       </form>
     </div>
   </div>
+</section>
+
+<section class="bomba" aria-label="Lema">
+  <div class="wrap"><p class="fade">Site bom é site<br>que <em>bomba.</em></p></div>
 </section>
 
 <section class="block" id="contato">
@@ -640,8 +675,8 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     <div class="brief fade">
       <div>
         <p class="kicker" style="color:#FFFFFF">Briefing rápido</p>
-        <h2 class="display">Bora simplificar?</h2>
-        <p class="lead">Marca as opções, manda, e a conversa já começa no WhatsApp com tudo explicado.</p>
+        <h2 class="display">Já decidiu? Bora começar.</h2>
+        <p class="lead">Monta teu briefing em 3 toques e manda. A conversa já começa no WhatsApp com tudo explicado.</p>
         <div class="contacts">
           <a href="https://wa.me/5551997078984" target="_blank" rel="noopener"><small>WhatsApp</small>(51) 99707-8984</a>
           <a href="mailto:contato@bombalo.com.br"><small>E-mail</small>contato@bombalo.com.br</a>
@@ -759,15 +794,20 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     ev.preventDefault();
     if (lf.botcheck.checked) return;
     const msg = document.getElementById('leadMsg'), b = lf.querySelector('button');
+    const cont = lf.contato.value.trim();
+    if (cont.length < 3) { msg.className = 'tiny'; msg.textContent = 'Coloca teu e-mail ou o @ da tua rede social pra eu te responder.'; lf.contato.focus(); return; }
+    const isMail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cont);
     b.disabled = true; b.textContent = 'Enviando...';
     try {
       const ac = new AbortController(); setTimeout(() => ac.abort(), 12000);
-      const r = await fetch('https://api.web3forms.com/submit', {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({access_key: '07ca5ae8-1a97-4d30-8b7c-f5927f7b857b', subject: 'Novo lead no site Bombalo (análise grátis)', from_name: 'Site Bombalo', email: lf.email.value.trim(), replyto: lf.email.value.trim(), site: lf.site.value.trim()})});
+      const body = {access_key: '07ca5ae8-1a97-4d30-8b7c-f5927f7b857b', subject: 'Novo lead no site Bombalo (análise grátis)', from_name: 'Site Bombalo', contato: cont, site: lf.site.value.trim(), whatsapp: lf.whatsapp.value.trim()};
+      if (isMail) { body.email = cont; body.replyto = cont; }
+      const r = await fetch('https://api.web3forms.com/submit', {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(body)});
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.success) throw 0;
-      lf.querySelectorAll('.field,.row,label').forEach(el => el.remove());
-      msg.className = 'ok'; msg.textContent = 'Recebido! Em até 2 dias úteis tu recebe a análise no teu e-mail.';
-    } catch(e) { b.disabled = false; b.textContent = 'Quero a análise'; msg.innerHTML = 'Não deu pra enviar agora. <a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20a%20an%C3%A1lise%20gr%C3%A1tis%20do%20meu%20site." target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Pede a análise pelo WhatsApp</a>.'; }
+      lf.querySelectorAll('.fld').forEach(el => el.remove()); b.remove();
+      msg.className = 'ok'; msg.textContent = 'Recebido! Em até 48 horas tu recebe tua análise.';
+    } catch(e) { b.disabled = false; b.textContent = 'Quero minha análise grátis'; msg.className = 'tiny'; msg.innerHTML = 'Não deu pra enviar agora. <a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20a%20an%C3%A1lise%20gr%C3%A1tis%20do%20meu%20site." target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Pede a análise pelo WhatsApp</a>.'; }
   });
   document.getElementById('brief').addEventListener('submit', ev => {
     ev.preventDefault();
