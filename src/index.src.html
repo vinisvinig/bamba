@@ -646,11 +646,10 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <h2 class="display">Teu site tá <em>perdendo cliente?</em></h2>
         <p class="sub">Deixa teu e-mail e o link do teu site ou Instagram. Eu te mando 3 melhorias pra ele vender mais, sem custo e sem compromisso.</p>
       </div>
-      <form class="lead-form" id="leadForm" action="https://formsubmit.co/contato@bombalo.com.br" method="POST">
-        <input type="hidden" name="_subject" value="Novo lead no site Bombalo (análise grátis)">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form class="lead-form" id="leadForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="07ca5ae8-1a97-4d30-8b7c-f5927f7b857b">
+        <input type="hidden" name="subject" value="Novo lead no site Bombalo (análise grátis)">
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="lemail" class="kicker" style="margin:0">Teu e-mail</label>
         <input class="field" id="lemail" type="email" name="email" required placeholder="voce@seunegocio.com.br" autocomplete="email">
         <label for="lsite" class="kicker" style="margin:0">Site ou Instagram (opcional)</label>
@@ -786,13 +785,14 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   const lf = document.getElementById('leadForm');
   lf.addEventListener('submit', async ev => {
     ev.preventDefault();
-    if (lf._honey.value) return;
+    if (lf.botcheck.checked) return;
     const msg = document.getElementById('leadMsg'), b = lf.querySelector('button');
     b.disabled = true; b.textContent = 'Enviando...';
     try {
       const ac = new AbortController(); setTimeout(() => ac.abort(), 12000);
-      const r = await fetch('https://formsubmit.co/ajax/contato@bombalo.com.br', {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({email: lf.email.value.trim(), site: lf.site.value.trim(), _subject: 'Novo lead no site Bombalo (análise grátis)', _template: 'table'})});
-      if (!r.ok) throw 0;
+      const r = await fetch('https://api.web3forms.com/submit', {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({access_key: '07ca5ae8-1a97-4d30-8b7c-f5927f7b857b', subject: 'Novo lead no site Bombalo (análise grátis)', from_name: 'Site Bombalo', email: lf.email.value.trim(), replyto: lf.email.value.trim(), site: lf.site.value.trim()})});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw 0;
       lf.querySelectorAll('.field,.row,label').forEach(el => el.remove());
       msg.className = 'ok'; msg.textContent = 'Recebido! Em até 2 dias úteis tu recebe a análise no teu e-mail.';
     } catch(e) { b.disabled = false; b.textContent = 'Quero a análise'; msg.innerHTML = 'Não deu pra enviar agora. <a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20a%20an%C3%A1lise%20gr%C3%A1tis%20do%20meu%20site." target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Pede a análise pelo WhatsApp</a>.'; }
