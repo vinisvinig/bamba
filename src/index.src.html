@@ -735,11 +735,12 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     const msg = document.getElementById('leadMsg'), b = lf.querySelector('button');
     b.disabled = true; b.textContent = 'Enviando...';
     try {
-      const r = await fetch('https://formsubmit.co/ajax/contato@bombalo.com.br', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({email: lf.email.value.trim(), site: lf.site.value.trim(), _subject: 'Novo lead no site Bombalo (análise grátis)', _template: 'table'})});
+      const ac = new AbortController(); setTimeout(() => ac.abort(), 12000);
+      const r = await fetch('https://formsubmit.co/ajax/contato@bombalo.com.br', {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({email: lf.email.value.trim(), site: lf.site.value.trim(), _subject: 'Novo lead no site Bombalo (análise grátis)', _template: 'table'})});
       if (!r.ok) throw 0;
       lf.querySelectorAll('.field,.row,label').forEach(el => el.remove());
       msg.className = 'ok'; msg.textContent = 'Recebido! Em até 2 dias úteis tu recebe a análise no teu e-mail.';
-    } catch(e) { b.disabled = false; b.textContent = 'Quero a análise'; msg.textContent = 'Não deu pra enviar agora. Tenta de novo ou chama no WhatsApp.'; }
+    } catch(e) { b.disabled = false; b.textContent = 'Quero a análise'; msg.innerHTML = 'Não deu pra enviar agora. <a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20a%20an%C3%A1lise%20gr%C3%A1tis%20do%20meu%20site." target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Pede a análise pelo WhatsApp</a>.'; }
   });
   document.getElementById('brief').addEventListener('submit', ev => {
     ev.preventDefault();
