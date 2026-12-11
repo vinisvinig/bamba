@@ -161,6 +161,12 @@ section.block{padding:clamp(80px,11vw,140px) 0}
 .services:not(.ways):has(.svc:hover) .svc{transform:scale(.95)}
 .services:not(.ways) .svc:hover,.services:not(.ways):has(.svc:hover) .svc:hover{transform:scale(1.07);z-index:2;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
 .services.ways .svc:hover{transform:scale(1.03)}
+.services:not(.ways):has(.svc:nth-child(1):hover) .svc{transform-origin:right center}
+.services:not(.ways):has(.svc:nth-child(1):hover) .svc:nth-child(1){transform-origin:left center}
+.services:not(.ways):has(.svc:nth-child(3):hover) .svc{transform-origin:left center}
+.services:not(.ways):has(.svc:nth-child(3):hover) .svc:nth-child(3){transform-origin:right center}
+.services:not(.ways):has(.svc:nth-child(2):hover) .svc:nth-child(1){transform-origin:left center}
+.services:not(.ways):has(.svc:nth-child(2):hover) .svc:nth-child(3){transform-origin:right center}
 }
 .svc:nth-child(1){background:var(--peach)}
 .svc:nth-child(2){background:var(--lilac)}
@@ -258,11 +264,14 @@ legend{font-weight:800;font-size:15px;margin-bottom:10px}
 .services.ways{grid-template-columns:minmax(0,1fr)}
 @media (max-width:820px){.services.ways{grid-template-columns:minmax(0,1fr)}}
 .services.ways .svc:nth-child(1){background:#FF5B2E;color:#141413}
-.services.ways .svc .ba>div{background:rgba(255,255,255,.28)}
-.services.ways .svc .price small{color:#141413}
-.services.ways .svc .price strong{color:#FFFFFF;font-size:clamp(34px,3.6vw,48px);text-shadow:0 2px 0 rgba(0,0,0,.12)}
-.services.ways .svc .price strong .mo{font-size:18px}
-@media (min-width:821px){.services.ways .svc{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}.services.ways .svc .n,.services.ways .svc h3{grid-column:1}.services.ways .svc .ba{grid-column:2;grid-row:1/3}.services.ways .svc ul{grid-column:1}.services.ways .svc .price{grid-column:2;grid-row:3}}
+.services.ways .mpanel{background:#FFF1E8;color:#141413;border-radius:18px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:16px}
+.services.ways .mpanel p{font-size:15.5px;line-height:1.55;color:#3d3a33}
+.services.ways .mpanel li{box-shadow:inset 0 0 0 1.5px #141413;background:#FFFFFF}
+.services.ways .svc .price{border-top-color:rgba(20,20,19,.35)}
+.services.ways .svc .price small{color:#141413;font-size:14px}
+.services.ways .svc .price strong{color:#FFFFFF;font-size:clamp(44px,5vw,68px);line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.services.ways .svc .price strong .mo{font-size:20px}
+@media (min-width:821px){.services.ways .svc{display:grid;grid-template-columns:1.25fr 1fr;column-gap:clamp(24px,3vw,44px);align-items:stretch}.services.ways .svc .price{margin-top:0;border-top:0;padding-top:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:22px}}
 .services.ways .svc:nth-child(2){background:var(--sky)}
 .svc .price strong .mo{font-family:"Figtree";font-size:15px;font-weight:700;margin-left:2px}
 h2 .hl{font-style:normal;color:var(--acc)}
@@ -308,8 +317,14 @@ h2 .hl{font-style:normal;color:var(--acc)}
 .lead-form .btn{width:100%}
 .lead-box .sub{color:var(--ink)}
 .lead-form .hp{position:absolute;left:-9999px}
-.lead-form .ok{font-weight:700;color:var(--acc)}
-.lead-form .tiny{font-size:13.5px;color:var(--muted);text-align:center;margin-top:0}
+.lead-form .ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 10px;font-weight:700;font-size:18px;color:var(--ink)}
+.lead-form .ok .chk{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#1FA463;color:#fff;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.lead-form .ok .chk svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lead-form .ok small{font-weight:500;font-size:15px;color:var(--muted)}
+.lead-form.sent{background:#EAF7EF;box-shadow:inset 0 0 0 1.5px #B7E2C8}
+@media (prefers-color-scheme:dark){.lead-form.sent{background:#14261C;box-shadow:inset 0 0 0 1.5px #2C5A3F}}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.lead-form .tiny{font-size:13.5px;color:var(--muted);text-align:right;margin-top:0}
 @media (max-width:820px){.lead-box{grid-template-columns:minmax(0,1fr)}}
 form .btn{width:100%;padding:18px}
 form .tiny{font-size:13px;color:var(--muted);text-align:center;margin-top:-10px}
@@ -462,10 +477,12 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     </div>
     <div class="services ways">
       <article class="svc fade">
+        <div class="mpanel">
         <span class="n">Plano mensal</span>
         <h3>Site por mensalidade</h3>
-        <div class="ba"><div>Tu paga por mês e o site fica no ar enquanto o plano estiver ativo. Domínio, hospedagem e suporte já vêm junto.</div></div>
+        <p>Tu paga por mês e o site fica no ar enquanto o plano estiver ativo. Domínio, hospedagem e suporte já vêm junto.</p>
         <ul><li>Domínio incluso</li><li>Hospedagem inclusa</li><li>Suporte 7 dias por semana, das 8h às 20h</li></ul>
+        </div>
         <div class="price"><div><small>a partir de</small><strong>R$ 150<span class="mo">/mês</span></strong></div><a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20saber%20mais%20sobre%20o%20site%20por%20mensalidade." target="_blank" rel="noopener">Saiba mais</a></div>
       </article>
     </div>
@@ -737,7 +754,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           <legend><label for="neg">Teu negócio, em uma linha</label></legend>
           <input class="field" id="neg" name="n" placeholder="Ex.: clínica de fisioterapia em Porto Alegre" maxlength="140">
         </fieldset>
-        <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Mandar no WhatsApp</button>
+        <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>Enviar no WhatsApp</button>
         <p class="tiny">Resposta no mesmo dia útil.</p>
       </form>
     </div>
@@ -838,17 +855,18 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.success) throw 0;
       lf.querySelectorAll('.fld').forEach(el => el.remove()); b.remove();
-      msg.className = 'ok'; msg.textContent = 'Recebido! Em até 24 horas tu recebe tua análise.';
+      lf.classList.add('sent'); msg.className = 'ok'; msg.innerHTML = '<span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Valeu! Recebemos teu pedido.<small>Em até 24 horas tu recebe tua análise com 3 melhorias.</small>';
     } catch(e) { b.disabled = false; b.textContent = 'Quero minha análise grátis'; msg.className = 'tiny'; msg.innerHTML = 'Não deu pra enviar agora. <a href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Quero%20a%20an%C3%A1lise%20gr%C3%A1tis%20do%20meu%20site." target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Pede a análise pelo WhatsApp</a>.'; }
   });
   document.getElementById('brief').addEventListener('submit', ev => {
     ev.preventDefault();
     const f = ev.target;
-    const o = f.querySelector('[name=o]:checked').value, p = f.querySelector('[name=p]:checked').value, n = f.n.value.trim();
-    const msg = 'Oi, Bombalo! Preciso de ' + o + ', ' + p + '.' + (n ? ' Meu negócio: ' + n + '.' : '');
+    const lab = q => f.querySelector('[name=' + q + ']:checked').nextElementSibling.textContent.trim();
+    const n = f.n.value.trim();
+    const msg = 'Oi, Bombalo! Montei meu briefing no site:\n\n• O que preciso: ' + lab('o') + '\n• Pra quando: ' + lab('p') + (n ? '\n• Meu negócio: ' + n : '') + '\n\nPodemos conversar?';
     const url = 'https://wa.me/5551997078984?text=' + encodeURIComponent(msg);
-    const w = window.open(url, '_blank', 'noopener');
-    if (!w) location.href = url;
+    const w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch(e){} } else location.href = url;
   });
 }
 </script>
