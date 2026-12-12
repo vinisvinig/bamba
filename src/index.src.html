@@ -244,7 +244,11 @@ details p{padding:0 24px 22px;color:var(--muted)}
 .brief{background:#FF5B2E;color:#FFFFFF;border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px)}
 .brief h2{font-size:clamp(46px,6vw,86px)}
 .brief .lead{margin-top:18px;font-size:18px;max-width:380px}
-.brief .contacts{margin-top:clamp(40px,5vw,60px);padding-top:26px;border-top:1.5px solid rgba(255,255,255,.45);display:grid;gap:14px;font-weight:700}
+#brief{align-self:center}
+.brief .me{margin-top:clamp(36px,4.5vw,52px);display:flex;gap:16px;align-items:center;max-width:440px}
+.brief .me img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #FFFFFF}
+.brief .me p{font-size:15.5px;line-height:1.5}
+.brief .contacts{margin-top:28px;padding-top:26px;border-top:1.5px solid rgba(255,255,255,.45);display:grid;gap:14px;font-weight:700}
 .brief .contacts a{text-decoration:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .brief .contacts a:hover{text-decoration:underline}
 .brief .contacts small{font-size:13px;font-weight:600;width:84px;opacity:1}
@@ -728,6 +732,10 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <p class="kicker" style="color:#FFFFFF">Briefing rápido</p>
         <h2 class="display">Já decidiu? Bora começar.</h2>
         <p class="lead">Monta teu briefing em 3 toques e manda. A conversa já começa no WhatsApp com tudo explicado.</p>
+        <div class="me">
+          <img src="{{vinicius}}" alt="Vinícius Girardi, fundador da Bombalo" width="72" height="72" loading="lazy">
+          <p><b>Oi, eu sou o Vinícius, fundador da Bombalo.</b> Quem responde tua mensagem sou eu, e tu fala direto comigo do início ao fim.</p>
+        </div>
         <div class="contacts">
           <a href="https://wa.me/5551997078984" target="_blank" rel="noopener"><small>WhatsApp</small>(51) 99707-8984</a>
           <a href="mailto:contato@bombalo.com.br"><small>E-mail</small>contato@bombalo.com.br</a>

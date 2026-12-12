@@ -7,7 +7,7 @@ def uri(name):
     p = root / "assets" / name
     return f"data:{mime[p.suffix]};base64," + base64.b64encode(p.read_bytes()).decode()
 assets = {"clash": "ClashDisplay-Variable.woff2", "figtree": "figtree.woff2"}
-for k in ["lume", "clareira", "folego", "zenite", "lemos", "brasa", "navalha", "duna", "polpa", "palito", "nature", "iris", "varanda", "fornada", "amparo", "solelua", "vans", "havaianas"]:
+for k in ["lume", "clareira", "folego", "zenite", "lemos", "brasa", "navalha", "duna", "polpa", "palito", "nature", "iris", "varanda", "fornada", "amparo", "solelua", "vans", "havaianas", "vinicius"]:
     assets[k] = k + ".webp"
 arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 html = html.replace("{{arrow}}", arrow)
