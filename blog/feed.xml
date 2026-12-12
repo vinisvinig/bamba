@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Blog da Bombalo</title><link>https://bombalo.com.br/blog/</link><language>pt-BR</language>
+  <description>SEO, GEO, performance e criação de sites.</description>
+  <item><title>SEO e GEO: qual a diferença e o que fazer em cada um</title><link>https://bombalo.com.br/blog/seo-vs-geo/</link><guid>https://bombalo.com.br/blog/seo-vs-geo/</guid>
+  <pubDate>Sat, 12 Dec 2026 09:00:00 -0300</pubDate>
+  <description>GEO é o novo nome pra aparecer nas respostas de IA, como o ChatGPT e o resumo com IA do Google. Entenda o que muda em relação ao SEO e o que fazer no teu site.</description></item>
+  <item><title>Site lento perde cliente e posição no Google</title><link>https://bombalo.com.br/blog/performance-e-ranqueamento/</link><guid>https://bombalo.com.br/blog/performance-e-ranqueamento/</guid>
+  <pubDate>Sat, 12 Dec 2026 09:00:00 -0300</pubDate>
+  <description>O Google mede a velocidade e a estabilidade do teu site com as Core Web Vitals. Veja o que cada métrica significa, quanto ela pesa no ranqueamento e como deixar o site rápido.</description></item>
+  <item><title>O que é SEO e como funciona, explicado sem enrolação</title><link>https://bombalo.com.br/blog/o-que-e-seo/</link><guid>https://bombalo.com.br/blog/o-que-e-seo/</guid>
+  <pubDate>Sat, 12 Dec 2026 09:00:00 -0300</pubDate>
+  <description>SEO é o que faz teu site aparecer no Google quando alguém procura pelo que tu vende. Veja como o Google encontra, entende e ranqueia páginas, e o que fazer primeiro.</description></item>
+</channel></rss>

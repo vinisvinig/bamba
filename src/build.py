@@ -1,7 +1,12 @@
-"""Gera index.html autossuficiente (fontes e imagens em base64) a partir de src/index.src.html."""
-import base64, pathlib, re
+"""Gera index.html autossuficiente (fontes e imagens em base64) a partir de src/index.src.html.
+Também gera o blog (/blog/, posts, feed e sitemap) a partir de src/posts/*.md via blog.py."""
+import base64, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from blog import build_blog
 root = pathlib.Path(__file__).resolve().parent
 html = (root / "index.src.html").read_text(encoding="utf-8")
+blog_html, blog_css = build_blog()
+html = html.replace("<!--BLOG-->", blog_html).replace("/*BLOG_CSS*/", blog_css)
 mime = {".woff2": "font/woff2", ".webp": "image/webp"}
 def uri(name):
     p = root / "assets" / name
