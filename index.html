@@ -158,15 +158,17 @@ section.block{padding:clamp(80px,11vw,140px) 0}
 
 @media (min-width:821px) and (hover:hover){
 .services .svc{transition:transform .7s cubic-bezier(.22,.8,.3,1),box-shadow .7s}
-.services:not(.ways):has(.svc:hover) .svc{transform:scale(.95)}
-.services:not(.ways) .svc:hover,.services:not(.ways):has(.svc:hover) .svc:hover{transform:scale(1.07);z-index:2;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
 .services.ways .svc:hover{transform:scale(1.03)}
-.services:not(.ways):has(.svc:nth-child(1):hover) .svc{transform-origin:right center}
-.services:not(.ways):has(.svc:nth-child(1):hover) .svc:nth-child(1){transform-origin:left center}
-.services:not(.ways):has(.svc:nth-child(3):hover) .svc{transform-origin:left center}
-.services:not(.ways):has(.svc:nth-child(3):hover) .svc:nth-child(3){transform-origin:right center}
-.services:not(.ways):has(.svc:nth-child(2):hover) .svc:nth-child(1){transform-origin:left center}
-.services:not(.ways):has(.svc:nth-child(2):hover) .svc:nth-child(3){transform-origin:right center}
+.services:not(.ways) .svc:hover{z-index:2;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.services:not(.ways):has(.svc:nth-child(1):hover) .svc:nth-child(1){transform:translateX(14px) scale(1.07)}
+.services:not(.ways):has(.svc:nth-child(1):hover) .svc:nth-child(2){transform:translateX(48px) scale(.93)}
+.services:not(.ways):has(.svc:nth-child(1):hover) .svc:nth-child(3){transform:translateX(34px) scale(.93)}
+.services:not(.ways):has(.svc:nth-child(2):hover) .svc:nth-child(1){transform:translateX(-30px) scale(.93)}
+.services:not(.ways):has(.svc:nth-child(2):hover) .svc:nth-child(2){transform:scale(1.07)}
+.services:not(.ways):has(.svc:nth-child(2):hover) .svc:nth-child(3){transform:translateX(30px) scale(.93)}
+.services:not(.ways):has(.svc:nth-child(3):hover) .svc:nth-child(3){transform:translateX(-14px) scale(1.07)}
+.services:not(.ways):has(.svc:nth-child(3):hover) .svc:nth-child(2){transform:translateX(-48px) scale(.93)}
+.services:not(.ways):has(.svc:nth-child(3):hover) .svc:nth-child(1){transform:translateX(-34px) scale(.93)}
 }
 .svc:nth-child(1){background:var(--peach)}
 .svc:nth-child(2){background:var(--lilac)}
