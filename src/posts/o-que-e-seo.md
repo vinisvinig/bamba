@@ -77,6 +77,10 @@ Se alguma resposta foi "não", tu já sabe onde está perdendo cliente.
 
 Vale lembrar também que SEO não é instantâneo. O guia do Google diz que algumas mudanças fazem efeito em poucas horas e outras podem levar meses. É investimento de médio prazo, não interruptor.
 
+## E as respostas com IA?
+
+O Google já mostra resumos com IA no topo de muitas buscas, e muita gente pergunta direto pro ChatGPT. A boa notícia: segundo o próprio Google, aparecer nessas respostas depende das mesmas bases do SEO. A gente explica isso melhor no post [SEO e GEO: qual a diferença e o que fazer em cada um](/blog/seo-vs-geo/).
+
 ## Resumindo
 
 SEO é fazer o Google entender o que tu oferece e fazer a pessoa certa escolher teu resultado. Para negócio local, é a diferença entre ser encontrado por quem procura teu serviço na tua cidade ou ficar invisível. Não tem atalho pago nem segredo: tem site bem feito, conteúdo claro e presença local cuidada.

@@ -138,7 +138,7 @@ def load():
     slugs = [p["slug"] for p in posts]
     if len(slugs) != len(set(slugs)):
         raise SystemExit("dois posts com o mesmo slug")
-    posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    posts.sort(key=lambda p: (p["upd"] or p["date"], p["date"], p["slug"]), reverse=True)  # atualizado sobe pro topo
     return posts
 
 

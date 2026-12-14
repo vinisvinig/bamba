@@ -48,4 +48,4 @@ Texto com **negrito**, *itálico* e [link](https://exemplo.com).
 - Pra atualizar um post: edite o texto e preencha `updated:` com a data do dia. Aparece "Atualizado em" na página e no card.
 - Rascunho: coloque `draft: true` no cabeçalho e ele não é publicado.
 - Nunca usar travessão "—" (o build trava se encontrar).
-- Ordem: o mais recente (pela `date`) aparece primeiro.
+- Ordem: o mais recente aparece primeiro. Post atualizado (`updated`) sobe pro topo.
