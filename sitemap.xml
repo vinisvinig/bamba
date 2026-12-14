@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bombalo.com.br/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://bombalo.com.br/privacidade/</loc>
@@ -10,7 +10,15 @@
   </url>
   <url>
     <loc>https://bombalo.com.br/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bombalo.com.br/blog/seo-local-perto-de-mim/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bombalo.com.br/blog/como-o-google-rastreia-e-indexa/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://bombalo.com.br/blog/seo-vs-geo/</loc>
@@ -22,6 +30,6 @@
   </url>
   <url>
     <loc>https://bombalo.com.br/blog/o-que-e-seo/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>

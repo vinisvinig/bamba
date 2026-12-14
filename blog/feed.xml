@@ -2,13 +2,19 @@
 <rss version="2.0"><channel>
   <title>Blog da Bombalo</title><link>https://bombalo.com.br/blog/</link><language>pt-BR</language>
   <description>SEO, GEO, performance e criação de sites.</description>
+  <item><title>SEO local: como aparecer no &quot;perto de mim&quot;</title><link>https://bombalo.com.br/blog/seo-local-perto-de-mim/</link><guid>https://bombalo.com.br/blog/seo-local-perto-de-mim/</guid>
+  <pubDate>Mon, 14 Dec 2026 09:00:00 -0300</pubDate>
+  <description>Relevância, distância e destaque: os três fatores que o Google usa na busca local e o que tu realmente controla para aparecer no mapa.</description></item>
+  <item><title>Como o Google encontra, lê e guarda teu site</title><link>https://bombalo.com.br/blog/como-o-google-rastreia-e-indexa/</link><guid>https://bombalo.com.br/blog/como-o-google-rastreia-e-indexa/</guid>
+  <pubDate>Mon, 14 Dec 2026 09:00:00 -0300</pubDate>
+  <description>Rastreamento, indexação e ranqueamento sem jargão: entenda o caminho que tua página faz até aparecer no Google e onde ela pode travar.</description></item>
   <item><title>SEO e GEO: qual a diferença e o que fazer em cada um</title><link>https://bombalo.com.br/blog/seo-vs-geo/</link><guid>https://bombalo.com.br/blog/seo-vs-geo/</guid>
   <pubDate>Sat, 12 Dec 2026 09:00:00 -0300</pubDate>
   <description>GEO é o novo nome pra aparecer nas respostas de IA, como o ChatGPT e o resumo com IA do Google. Entenda o que muda em relação ao SEO e o que fazer no teu site.</description></item>
   <item><title>Site lento perde cliente e posição no Google</title><link>https://bombalo.com.br/blog/performance-e-ranqueamento/</link><guid>https://bombalo.com.br/blog/performance-e-ranqueamento/</guid>
   <pubDate>Sat, 12 Dec 2026 09:00:00 -0300</pubDate>
   <description>O Google mede a velocidade e a estabilidade do teu site com as Core Web Vitals. Veja o que cada métrica significa, quanto ela pesa no ranqueamento e como deixar o site rápido.</description></item>
-  <item><title>O que é SEO e como funciona, explicado sem enrolação</title><link>https://bombalo.com.br/blog/o-que-e-seo/</link><guid>https://bombalo.com.br/blog/o-que-e-seo/</guid>
+  <item><title>O que é SEO e por que teu negócio some sem ele</title><link>https://bombalo.com.br/blog/o-que-e-seo/</link><guid>https://bombalo.com.br/blog/o-que-e-seo/</guid>
   <pubDate>Sat, 12 Dec 2026 09:00:00 -0300</pubDate>
-  <description>SEO é o que faz teu site aparecer no Google quando alguém procura pelo que tu vende. Veja como o Google encontra, entende e ranqueia páginas, e o que fazer primeiro.</description></item>
+  <description>SEO explicado sem jargão: a diferença entre resultado orgânico e anúncio e por que isso decide se o cliente do bairro te acha ou acha o concorrente.</description></item>
 </channel></rss>

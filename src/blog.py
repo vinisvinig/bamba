@@ -107,7 +107,10 @@ def parse(path):
     for line in m.group(1).splitlines():
         if ":" in line:
             k, v = line.split(":", 1)
-            meta[k.strip().lower()] = v.strip().strip('"').strip("'")
+            v = v.strip()
+            if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'":
+                v = v[1:-1]
+            meta[k.strip().lower()] = v
     for k in ("title", "description", "date", "image"):
         if not meta.get(k):
             raise SystemExit(f"{path.name}: falta '{k}' no cabeçalho")
