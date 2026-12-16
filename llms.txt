@@ -1,0 +1,16 @@
+# Bombalo
+
+> Estúdio brasileiro de criação de sites fundado por Vinícius Souza Girardi. A Bombalo cria, publica, hospeda e cuida de sites para pequenas empresas e prestadores de serviços.
+
+A Bombalo atende empresas que querem lançar um site ou substituir o atual sem precisar administrar a parte técnica por conta própria. O trabalho pode incluir design e desenvolvimento de sites institucionais e landing pages, configuração de domínio, hospedagem, manutenção e suporte após a publicação, conforme o escopo contratado.
+
+Os projetos são pensados para funcionar bem no celular e facilitar ações como pedir orçamento, enviar uma mensagem pelo WhatsApp ou marcar um atendimento.
+
+## Serviços e orçamentos
+
+- [Site oficial da Bombalo](/): informações sobre criação de sites, portfólio e canais para pedir orçamento.
+
+## Exemplos de design
+
+- [Site para clínica médica](https://www.freelancer.com.ar/u/vinisvinig/portfolio/medical-clinic-website-16278042): projeto conceitual com destaque para especialidades e agendamento.
+- [Site para escritório de direito de família](https://www.freelancer.co.uk/u/vinisvinig/portfolio/family-law-firm-website-16278036): projeto conceitual com navegação orientada por perguntas e contato via WhatsApp.
