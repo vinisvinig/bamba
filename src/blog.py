@@ -456,6 +456,9 @@ def build_blog():
     shutil.copyfile(ROOT / "assets" / "ClashDisplay-Variable.woff2", fonts / "clash.woff2")
     shutil.copyfile(ROOT / "assets" / "figtree.woff2", fonts / "figtree.woff2")
     shutil.copyfile(ROOT / "assets" / "vinicius.webp", OUT / "assets" / "vinicius.webp")
+    shih = ROOT / "assets" / "shih-tzu-404.png"
+    if shih.exists():
+        shutil.copyfile(shih, OUT / "assets" / "shih-tzu-404.png")
     blog = OUT / "blog"
     if blog.exists():
         shutil.rmtree(blog)  # posts apagados somem do site

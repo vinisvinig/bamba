@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-54Z8V472');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Página não encontrada · Bombalo</title>
+<meta name="description" content="Au-au! Acho que pegamos a onda errada. A página que você tentou acessar não existe ou mudou de lugar.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/clash.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Clash";src:url(/assets/fonts/clash.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/assets/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --bg:#FFFFFF;--bg2:#F6F4EF;--bg3:#ECE8E0;--ink:#141413;--muted:#5F5B52;--line:#E4DFD5;
+  --acc:#FF5B2E;--pill:#FF5B2E;--pill-ink:#FFFFFF;--btn:#FF5B2E;--btn-ink:#FFFFFF;--btn-h:#F04A1C;
+  --ghost:#C9C4B8;--navbg:rgba(255,255,255,.88);--shadow:rgba(20,20,19,.16);
+  --r:22px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141413;--bg2:#1D1D1B;--bg3:#262624;--ink:#F4F1EA;--muted:#A7A398;--line:#34332F;
+  --btn:#FF5B2E;--btn-ink:#FFFFFF;--btn-h:#FF7A52;--ghost:#5a5850;
+  --navbg:rgba(20,20,19,.86);--shadow:rgba(0,0,0,.52);
+}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,sans-serif;
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;
+}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+.display{font-family:"Clash",sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1}
+
+.btn{
+  font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:17px 28px;border-radius:999px;background:var(--btn);color:var(--btn-ink);
+  font-weight:800;font-size:16.5px;text-decoration:none;border:0;cursor:pointer;
+  transition:transform .2s,background .2s;min-height:52px;
+}
+.btn:hover{transform:translateY(-2px);background:var(--btn-h)}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:50;padding:14px 0;
+  background:var(--navbg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 var(--line);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{
+  display:flex;align-items:baseline;font-family:"Clash",sans-serif;font-weight:600;
+  font-size:30px;line-height:1;text-decoration:none;letter-spacing:-.04em;color:var(--ink);
+}
+.logo .omark{width:.54em;height:.54em;margin:0 .045em 0 .035em;overflow:visible;flex:none}
+.logo .omark .arr{fill:none;stroke:var(--bg);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+nav .btn{padding:10px 18px;font-size:14.5px;min-height:0}
+
+/* 404 HERO */
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,5.5vw,68px) 0 clamp(44px,6vw,76px)}
+.notfound{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  max-width:760px;margin:0 auto;
+}
+.code-404{
+  font-family:"Clash",sans-serif;font-weight:600;
+  font-size:clamp(108px,18vw,210px);line-height:.86;letter-spacing:-.04em;
+  color:var(--acc);user-select:none;
+}
+
+.dog-stage{
+  position:relative;display:flex;justify-content:center;align-items:flex-end;
+  margin-top:clamp(4px,1vw,12px);width:min(100%,460px);padding-top:10px;
+}
+.dog-trigger{
+  position:relative;z-index:1;display:inline-flex;justify-content:center;align-items:flex-end;
+  appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:0;outline:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .32s cubic-bezier(.2,1.2,.4,1);
+}
+.dog-trigger:hover{transform:translateY(-4px) scale(1.02)}
+.dog-trigger:active{transform:scale(.98)}
+.dog-trigger:focus{outline:none}
+.dog-trigger.kbd-focus:focus-visible .dog-img{filter:drop-shadow(0 0 10px rgba(255,91,46,.65))}
+.dog-img{
+  width:clamp(240px,35vw,380px);height:auto;pointer-events:none;user-select:none;
+}
+
+/* SPEECH BUBBLE */
+.bubble{
+  position:absolute;z-index:3;top:clamp(4px,1.5vw,16px);right:clamp(-6px,1vw,12px);
+  max-width:230px;padding:12px 16px;border-radius:18px;
+  background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;line-height:1.35;
+  text-align:left;box-shadow:inset 0 0 0 2px var(--acc),0 18px 38px var(--shadow);
+  pointer-events:none;opacity:0;transform:translateY(10px) scale(.92) rotate(-2deg);
+  transform-origin:bottom left;
+  transition:opacity .22s ease,transform .28s cubic-bezier(.2,1.35,.4,1);
+}
+.bubble.show{opacity:1;transform:translateY(0) scale(1) rotate(1.5deg)}
+.bubble.pop{animation:bubble-pop .32s cubic-bezier(.2,1.4,.4,1)}
+.bubble::before,.bubble::after{
+  content:"";position:absolute;left:22px;width:0;height:0;border-style:solid;
+}
+.bubble::before{
+  bottom:-12px;border-width:12px 11px 0 0;border-color:var(--acc) transparent transparent transparent;
+}
+.bubble::after{
+  bottom:-8px;left:24px;border-width:9px 8px 0 0;border-color:var(--bg) transparent transparent transparent;
+}
+@keyframes bubble-pop{
+  0%{transform:translateY(4px) scale(.94) rotate(-1deg)}
+  60%{transform:translateY(-2px) scale(1.04) rotate(2deg)}
+  100%{transform:translateY(0) scale(1) rotate(1.5deg)}
+}
+
+.notfound h1{
+  margin-top:clamp(14px,2.2vw,24px);
+  font-size:clamp(32px,4.5vw,56px);line-height:1.04;max-width:17ch;
+}
+.notfound .sub{
+  margin-top:16px;font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:44ch;
+}
+.notfound .actions{margin-top:30px;display:flex;justify-content:center}
+
+/* FOOTER & WHATSAPP */
+footer{padding:44px 0 96px;border-top:1px solid var(--line)}
+footer .wrap{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted);
+}
+footer a{color:inherit}
+
+.wa{
+  position:fixed;right:20px;bottom:20px;z-index:60;
+  display:flex;align-items:center;gap:10px;padding:14px 20px 14px 16px;
+  border-radius:999px;background:#FFFFFF;color:#141413;font-weight:800;font-size:15px;
+  text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.wa svg{width:24px;height:24px;color:#25D366;flex:none}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  nav ul{display:none}
+  main{padding:28px 0 44px}
+  .dog-stage{padding-top:46px}
+  .bubble{
+    top:0;right:auto;left:50%;max-width:min(260px,calc(100vw - 40px));
+    text-align:center;transform-origin:bottom center;
+    transform:translate(-50%,8px) scale(.92);
+  }
+  .bubble.show{transform:translate(-50%,0) scale(1)}
+  .bubble.pop{animation:bubble-pop-m .32s cubic-bezier(.2,1.4,.4,1)}
+  .bubble::before{left:50%;margin-left:-7px;border-width:11px 7px 0 7px;border-color:var(--acc) transparent transparent transparent}
+  .bubble::after{left:50%;margin-left:-5px;bottom:-8px;border-width:9px 5px 0 5px;border-color:var(--bg) transparent transparent transparent}
+  .notfound .actions{width:100%}
+  .notfound .btn{width:100%;max-width:340px}
+  .wa span{display:none}
+  .wa{padding:16px}
+}
+@keyframes bubble-pop-m{
+  0%{transform:translate(-50%,4px) scale(.94)}
+  60%{transform:translate(-50%,-2px) scale(1.04)}
+  100%{transform:translate(-50%,0) scale(1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .dog-trigger,.bubble,.btn{transition:none;animation:none}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54Z8V472"
+height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Bombalo, início">
+      <span>b</span><svg class="omark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#FF5B2E"/><path class="arr" d="M30 68L66 32M44 32H66V54"/><g stroke="#FF5B2E" stroke-width="10" stroke-linecap="round"><path d="M39.2 -11.1L35.4 -32.7"/><path d="M71.2 -8.3L78.7 -28.9"/><path d="M97.5 10.1L114.3 -4.0"/></g></svg><span>mbalo</span>
+    </a>
+    <ul>
+      <li><a href="/#servicos">Serviços</a></li>
+      <li><a href="/#trabalhos">Trabalhos</a></li>
+      <li><a href="/#cases">Experiência</a></li>
+      <li><a href="/#duvidas">Dúvidas</a></li>
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+    <a class="btn" href="/#contato">Pedir orçamento</a>
+  </div>
+</nav>
+
+<main>
+  <section class="wrap notfound" aria-labelledby="nf-title">
+    <p class="code-404" aria-label="Erro 404">404</p>
+
+    <div class="dog-stage">
+      <div class="bubble" id="dogBubble" role="status" aria-live="polite"></div>
+      <button type="button" class="dog-trigger" id="dogTrigger" aria-label="Interagir com o Shih Tzu de óculos de sol">
+        <img class="dog-img" src="/assets/shih-tzu-404.png" alt="Shih Tzu cor de mel usando óculos laranja em formato de flor e com a língua de fora" width="760" height="731">
+      </button>
+    </div>
+
+    <h1 class="display" id="nf-title">Au-au! Acho que pegamos a onda errada.</h1>
+    <p class="sub">A página que você tentou acessar não existe ou mudou de lugar.</p>
+    <div class="actions">
+      <a class="btn" href="/">Bora voltar pro início<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Bombalo, início">
+      <span>b</span><svg class="omark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#FF5B2E"/><path class="arr" d="M30 68L66 32M44 32H66V54"/><g stroke="#FF5B2E" stroke-width="10" stroke-linecap="round"><path d="M39.2 -11.1L35.4 -32.7"/><path d="M71.2 -8.3L78.7 -28.9"/><path d="M97.5 10.1L114.3 -4.0"/></g></svg><span>mbalo</span>
+    </a>
+    <span>Site bom é site que bomba. · © 2026 Bombalo · <a href="/blog/">Blog</a> · <a href="/privacidade/">Política de privacidade</a></span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5551997078984?text=Oi%2C%20Bombalo!%20Ca%C3%AD%20na%20p%C3%A1gina%20404%20e%20preciso%20de%20ajuda." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg><span>Chamar no WhatsApp</span></a>
+
+<script>
+{
+  const phrases = [
+    'Au-au! Nada por aqui...',
+    'Que calor, né?',
+    'Bora voltar pra praia!',
+    'Essa onda quebrou antes!',
+    'Cadê a página? Foi pegar sol!',
+    'Só água de coco por aqui.',
+    'Deu praia nesse link!'
+  ];
+  const trigger = document.getElementById('dogTrigger');
+  const bubble = document.getElementById('dogBubble');
+  let lastIdx = -1;
+  let hideTimer = null;
+  let pinnedByClick = false;
+  let lastTouch = 0;
+
+  function showPhrase(pop) {
+    let idx;
+    do { idx = Math.floor(Math.random() * phrases.length); } while (idx === lastIdx && phrases.length > 1);
+    lastIdx = idx;
+    bubble.textContent = phrases[idx];
+    bubble.classList.add('show');
+    if (pop) {
+      bubble.classList.remove('pop');
+      void bubble.offsetWidth;
+      bubble.classList.add('pop');
+    }
+  }
+
+  function scheduleHide(delay) {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      pinnedByClick = false;
+      bubble.classList.remove('show', 'pop');
+    }, delay);
+  }
+
+  trigger.addEventListener('touchstart', () => {
+    lastTouch = Date.now();
+  }, {passive:true});
+
+  trigger.addEventListener('mouseenter', () => {
+    if (Date.now() - lastTouch < 700) return;
+    clearTimeout(hideTimer);
+    if (!bubble.classList.contains('show')) showPhrase(false);
+  });
+
+  trigger.addEventListener('mouseleave', () => {
+    if (Date.now() - lastTouch < 700) return;
+    if (!pinnedByClick) scheduleHide(450);
+  });
+
+  trigger.addEventListener('keydown', ev => {
+    if (ev.key === 'Tab' || ev.key === 'Enter' || ev.key === ' ') {
+      trigger.classList.add('kbd-focus');
+    }
+  });
+
+  trigger.addEventListener('pointerdown', () => {
+    trigger.classList.remove('kbd-focus');
+  });
+
+  trigger.addEventListener('focus', () => {
+    if (!trigger.classList.contains('kbd-focus')) return;
+    clearTimeout(hideTimer);
+    if (!bubble.classList.contains('show')) showPhrase(false);
+  });
+
+  trigger.addEventListener('blur', () => {
+    trigger.classList.remove('kbd-focus');
+    if (!pinnedByClick) scheduleHide(200);
+  });
+
+  trigger.addEventListener('click', () => {
+    pinnedByClick = true;
+    showPhrase(true);
+    scheduleHide(4500);
+  });
+
+  document.addEventListener('click', ev => {
+    if (!trigger.contains(ev.target) && bubble.classList.contains('show')) {
+      pinnedByClick = false;
+      clearTimeout(hideTimer);
+      bubble.classList.remove('show', 'pop');
+    }
+  });
+}
+</script>
+</body>
+</html>
