@@ -2,12 +2,21 @@
 <rss version="2.0"><channel>
   <title>Blog da Bombalo</title><link>https://bombalo.com.br/blog/</link><language>pt-BR</language>
   <description>SEO, GEO, performance e criação de sites.</description>
+  <item><title>URL amigável: por que o endereço da página importa</title><link>https://bombalo.com.br/blog/url-amigavel/</link><guid>https://bombalo.com.br/blog/url-amigavel/</guid>
+  <pubDate>Thu, 17 Dec 2026 09:00:00 -0300</pubDate>
+  <description>O que faz uma URL simples e descritiva, o que o Google recomenda (hífen, palavras, poucos parâmetros) e por que trocar URL sem redirecionar é um erro.</description></item>
+  <item><title>Title e meta description: a vitrine do teu site no Google</title><link>https://bombalo.com.br/blog/title-e-meta-description/</link><guid>https://bombalo.com.br/blog/title-e-meta-description/</guid>
+  <pubDate>Thu, 17 Dec 2026 09:00:00 -0300</pubDate>
+  <description>Como escrever o título e a descrição que aparecem no Google para gerar clique, e por que o Google às vezes reescreve o que tu colocou.</description></item>
   <item><title>Pesquisa de palavras-chave sem pagar ferramenta</title><link>https://bombalo.com.br/blog/pesquisa-de-palavras-chave-gratis/</link><guid>https://bombalo.com.br/blog/pesquisa-de-palavras-chave-gratis/</guid>
   <pubDate>Thu, 17 Dec 2026 09:00:00 -0300</pubDate>
   <description>Descubra o que teus clientes digitam no Google usando autocompletar, pesquisas relacionadas, Search Console e as perguntas do teu próprio balcão.</description></item>
   <item><title>Intenção de busca: o que a pessoa quer quando digita</title><link>https://bombalo.com.br/blog/intencao-de-busca/</link><guid>https://bombalo.com.br/blog/intencao-de-busca/</guid>
   <pubDate>Thu, 17 Dec 2026 09:00:00 -0300</pubDate>
   <description>Informar, comparar, contratar ou chegar: entenda os tipos de intenção de busca e descubra qual página do teu site deve responder a cada um.</description></item>
+  <item><title>H1, H2, H3: como organizar os títulos de uma página</title><link>https://bombalo.com.br/blog/estrutura-de-titulos-h1-h2-h3/</link><guid>https://bombalo.com.br/blog/estrutura-de-titulos-h1-h2-h3/</guid>
+  <pubDate>Thu, 17 Dec 2026 09:00:00 -0300</pubDate>
+  <description>Para que servem H1, H2 e H3, o que o Google diz sobre a ordem dos títulos e como montar uma página que gente, leitor de tela e buscador entendem.</description></item>
   <item><title>Avaliações no Google: como pedir, responder e o que dá problema</title><link>https://bombalo.com.br/blog/avaliacoes-no-google/</link><guid>https://bombalo.com.br/blog/avaliacoes-no-google/</guid>
   <pubDate>Thu, 17 Dec 2026 09:00:00 -0300</pubDate>
   <description>Como pedir avaliações no Google de forma ética, responder críticas sem se queimar e por que avaliação comprada ou trocada por desconto é tiro no pé.</description></item>
