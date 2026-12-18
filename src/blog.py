@@ -346,7 +346,7 @@ footer a{color:inherit}
 .chip-f.on{background:var(--pill);color:var(--pill-ink);box-shadow:none}
 .chip-f.on small{color:var(--pill-ink);opacity:.85}
 .chip-f:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.post-card[hidden]{display:none}
+.post-card[hidden],.blog-all[hidden]{display:none}
 /* post */
 .post{width:min(760px,100% - 40px);margin:0 auto;padding:clamp(36px,6vw,70px) 0 0}
 .post .pc-cats{margin:26px 0 18px}.post .pc-cat{text-decoration:none}
@@ -392,6 +392,7 @@ footer a{color:inherit}
 """
 
 WA = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>')
+ARROW_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 GTM_HEAD = """<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -532,7 +533,7 @@ def index_page(posts):
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
 <input id="busca" type="search" placeholder="Buscar por assunto, termo ou categoria" autocomplete="off"><span id="buscaN" aria-live="polite"></span></form>
 {filtros(posts)}<div class="post-grid">{cards}</div>
-<div class="blog-all" hidden><button type="button" class="btn ghost" id="maisPosts">Ver mais posts{ARROW}</button></div>
+<div class="blog-all" hidden><button type="button" class="btn ghost" id="maisPosts">Ver mais posts{ARROW_DOWN}</button></div>
 <p class="no-posts" id="noPosts" hidden>Nenhum post encontrado. Tenta outra palavra ou limpa o filtro.</p></section>
 </main>
 {FILTER_JS}'''
