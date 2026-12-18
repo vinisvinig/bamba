@@ -61,9 +61,28 @@ def md(src):
         if quote:
             out.append("<blockquote><p>" + inline(" ".join(quote)) + "</p></blockquote>"); quote = []
 
-    for raw in src.splitlines():
+    lines = src.splitlines()
+    i = 0
+    while i < len(lines):
+        raw = lines[i]; i += 1
         line = raw.rstrip()
         s = line.strip()
+        if s.startswith("```"):  # bloco de código
+            flush(); code = []
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code.append(lines[i]); i += 1
+            i += 1
+            out.append("<pre><code>" + esc("\n".join(code)) + "</code></pre>"); continue
+        if s.startswith("|") and s.endswith("|"):  # tabela
+            flush(); rows = [s]
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append(lines[i].strip()); i += 1
+            cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows]
+            cells = [r for r in cells if not all(set(c) <= set(":- ") for c in r)]
+            head, body = cells[0], cells[1:]
+            out.append('<div class="tbl"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body) + "</tbody></table></div>")
+            continue
         if not s:
             flush(); continue
         m = re.match(r"^(#{2,4})\s+(.*)$", s)
@@ -309,6 +328,9 @@ footer a{color:inherit}
 .prose blockquote{padding:20px 24px;border-radius:18px;background:var(--bg2);box-shadow:inset 4px 0 0 var(--acc),inset 0 0 0 1px var(--line);font-weight:600}
 .prose figure img{border-radius:16px}
 .prose figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.prose pre{background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:16px 18px;overflow-x:auto;font-size:15px;line-height:1.6}
+.prose pre code{background:none;box-shadow:none;padding:0}
+.prose .tbl{overflow-x:auto}
 .prose table{width:100%;border-collapse:collapse;font-size:16px}
 .prose th,.prose td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .prose th{font-weight:800}

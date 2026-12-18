@@ -2,6 +2,15 @@
 <rss version="2.0"><channel>
   <title>Blog da Bombalo</title><link>https://bombalo.com.br/blog/</link><language>pt-BR</language>
   <description>SEO, GEO, performance e criação de sites.</description>
+  <item><title>Sitemap e robots.txt sem complicação</title><link>https://bombalo.com.br/blog/sitemap-e-robots-txt/</link><guid>https://bombalo.com.br/blog/sitemap-e-robots-txt/</guid>
+  <pubDate>Fri, 18 Dec 2026 09:00:00 -0300</pubDate>
+  <description>Pra que serve o sitemap, pra que serve o robots.txt e o erro clássico que bloqueia o site inteiro no Google. Explicado sem jargão, com checklist.</description></item>
+  <item><title>Google Search Console: os primeiros passos</title><link>https://bombalo.com.br/blog/google-search-console-primeiros-passos/</link><guid>https://bombalo.com.br/blog/google-search-console-primeiros-passos/</guid>
+  <pubDate>Fri, 18 Dec 2026 09:00:00 -0300</pubDate>
+  <description>Como cadastrar e verificar teu site no Search Console, enviar o sitemap e usar a Inspeção de URL. A ferramenta grátis do Google, sem mistério.</description></item>
+  <item><title>Dados estruturados para negócio local: o que são e quando usar</title><link>https://bombalo.com.br/blog/dados-estruturados-negocio-local/</link><guid>https://bombalo.com.br/blog/dados-estruturados-negocio-local/</guid>
+  <pubDate>Fri, 18 Dec 2026 09:00:00 -0300</pubDate>
+  <description>O que é a marcação LocalBusiness, o que ela pode e não pode fazer pelo teu site e como testar sem depender de promessa de estrelinha no Google.</description></item>
   <item><title>URL amigável: por que o endereço da página importa</title><link>https://bombalo.com.br/blog/url-amigavel/</link><guid>https://bombalo.com.br/blog/url-amigavel/</guid>
   <pubDate>Thu, 17 Dec 2026 09:00:00 -0300</pubDate>
   <description>O que faz uma URL simples e descritiva, o que o Google recomenda (hífen, palavras, poucos parâmetros) e por que trocar URL sem redirecionar é um erro.</description></item>
