@@ -211,20 +211,23 @@ def filtros(posts):
 
 FILTER_JS = """<script>
 (()=>{const bs=[...document.querySelectorAll('.chip-f')],cs=[...document.querySelectorAll('.post-grid .post-card')],
-inp=document.getElementById('busca'),empty=document.getElementById('noPosts'),cnt=document.getElementById('buscaN');
+inp=document.getElementById('busca'),empty=document.getElementById('noPosts'),cnt=document.getElementById('buscaN'),
+mb=document.getElementById('maisPosts'),FIRST=3,MORE=6;let lim=FIRST;
 const norm=t=>t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
 let f='',q='',idx=null;
 cs.forEach(c=>c._t=norm(c.innerText));
 async function load(){if(idx)return;try{const r=await fetch('/blog/busca.json');const d=await r.json();idx={};d.forEach(x=>idx[x.u]=norm(x.t));cs.forEach(c=>{const k=c.getAttribute('href');if(idx[k])c._t+=' '+idx[k]});}catch(e){idx={}}apply()}
 function apply(){const terms=norm(q).split(/\\s+/).filter(Boolean);let n=0;
-cs.forEach(c=>{const show=(!f||c.dataset.cat.split(' ').includes(f))&&terms.every(t=>c._t.includes(t));c.hidden=!show;if(show)n++});
+const ok=[];cs.forEach(c=>{const show=(!f||c.dataset.cat.split(' ').includes(f))&&terms.every(t=>c._t.includes(t));c.hidden=true;if(show){ok.push(c);n++}});
+ok.forEach((c,i)=>{c.hidden=i>=lim});mb.parentNode.hidden=n<=lim;
 empty.hidden=n>0;cnt.textContent=(q||f)?(n===1?'1 post':n+' posts'):'';
 const u=new URL(location);f?u.searchParams.set('categoria',f):u.searchParams.delete('categoria');q?u.searchParams.set('q',q):u.searchParams.delete('q');history.replaceState(null,'',u)}
-function set(v){f=v;bs.forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});apply()}
+function set(v){f=v;lim=FIRST;bs.forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});apply()}
 bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.f)));
 inp.addEventListener('focus',load,{once:true});
-inp.addEventListener('input',()=>{q=inp.value.trim();apply()});
-inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';q='';apply()}});
+inp.addEventListener('input',()=>{q=inp.value.trim();lim=FIRST;apply()});
+mb.addEventListener('click',()=>{lim+=MORE;apply();const v=cs.filter(c=>!c.hidden);if(v[lim-MORE])v[lim-MORE].focus({preventScroll:true})});
+inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';q='';lim=FIRST;apply()}});
 document.getElementById('buscaForm').addEventListener('submit',e=>e.preventDefault());
 const sp=new URLSearchParams(location.search),c0=sp.get('categoria'),q0=sp.get('q');
 if(q0){inp.value=q0;q=q0;load()}
@@ -529,6 +532,7 @@ def index_page(posts):
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
 <input id="busca" type="search" placeholder="Buscar por assunto, termo ou categoria" autocomplete="off"><span id="buscaN" aria-live="polite"></span></form>
 {filtros(posts)}<div class="post-grid">{cards}</div>
+<div class="blog-all" hidden><button type="button" class="btn ghost" id="maisPosts">Ver mais posts{ARROW}</button></div>
 <p class="no-posts" id="noPosts" hidden>Nenhum post encontrado. Tenta outra palavra ou limpa o filtro.</p></section>
 </main>
 {FILTER_JS}'''
