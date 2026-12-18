@@ -148,6 +148,36 @@ LOGO = ('<span>b</span><svg class="omark" viewBox="0 0 100 100" aria-hidden="tru
         '<path d="M39.2 -11.1L35.4 -32.7"/><path d="M71.2 -8.3L78.7 -28.9"/><path d="M97.5 10.1L114.3 -4.0"/></g></svg><span>mbalo</span>')
 
 
+def cat_slug(c):
+    import unicodedata
+    c = unicodedata.normalize("NFKD", c).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", c).strip("-")
+
+
+def filtros(posts):
+    """Botões de filtro por categoria (as com mais posts primeiro)."""
+    cont = {}
+    for p in posts:
+        cont[p["cat"]] = cont.get(p["cat"], 0) + 1
+    cats = sorted(cont, key=lambda c: (-cont[c], c))
+    if len(cats) < 2:
+        return ""
+    btn = lambda slug, nome, n, on: (f'<button type="button" class="chip-f{" on" if on else ""}" data-f="{slug}" '
+                                    f'aria-pressed="{"true" if on else "false"}">{esc(nome)} <small>{n}</small></button>')
+    return ('<div class="filters" role="group" aria-label="Filtrar posts por categoria">'
+            + btn("", "Todos", len(posts), True) + "".join(btn(cat_slug(c), c, cont[c], False) for c in cats) + "</div>")
+
+
+FILTER_JS = """<script>
+(()=>{const bs=[...document.querySelectorAll('.chip-f')],cs=[...document.querySelectorAll('.post-grid .post-card')],empty=document.getElementById('noPosts');
+function set(f){bs.forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+let n=0;cs.forEach(c=>{const show=!f||c.dataset.cat===f;c.hidden=!show;if(show)n++});
+const u=new URL(location);if(f)u.searchParams.set('categoria',f);else u.searchParams.delete('categoria');history.replaceState(null,'',u)}
+bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.f)));
+const q=new URLSearchParams(location.search).get('categoria');if(q&&bs.some(b=>b.dataset.f===q))set(q);})();
+</script>"""
+
+
 def dates_html(p, cls="dates"):
     s = f'<time datetime="{p["date"].isoformat()}">{data_curta(p["date"])}</time>'
     if p["upd"]:
@@ -158,7 +188,7 @@ def dates_html(p, cls="dates"):
 def card(p, prefix="/blog/", lazy=True):
     """Card clicável inteiro: imagem, categoria, título, resumo, datas."""
     ld = ' loading="lazy" decoding="async"' if lazy else ""
-    return (f'<a class="post-card" href="{prefix}{p["slug"]}/">'
+    return (f'<a class="post-card" href="{prefix}{p["slug"]}/" data-cat="{cat_slug(p["cat"])}">'
             f'<span class="pc-img"><img src="/blog/{p["slug"]}/{p["capa"]}" alt="{esc(p["alt"])}" width="1200" height="630"{ld}></span>'
             f'<span class="pc-body"><span class="pc-cat">{esc(p["cat"])}</span>'
             f'<span class="pc-title">{esc(p["title"])}</span>'
@@ -242,9 +272,17 @@ footer a{color:inherit}
 .blog-hero{padding:clamp(50px,8vw,100px) 0 clamp(30px,5vw,56px)}
 .blog-hero h1{font-size:clamp(48px,7vw,104px);max-width:12ch;margin-top:22px}
 .blog-hero p.sub{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:600px;margin-top:22px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.chip-f{font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:10px 16px;border-radius:999px;border:0;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ghost);transition:background .2s,color .2s,box-shadow .2s}
+.chip-f small{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px}
+.chip-f:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.chip-f.on{background:var(--pill);color:var(--pill-ink);box-shadow:none}
+.chip-f.on small{color:var(--pill-ink);opacity:.85}
+.chip-f:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.post-card[hidden]{display:none}
 /* post */
 .post{width:min(760px,100% - 40px);margin:0 auto;padding:clamp(36px,6vw,70px) 0 0}
-.post .pc-cat{display:inline-block;margin:26px 0 18px}
+.post .pc-cat{display:inline-block;margin:26px 0 18px;text-decoration:none}
 .post h1{font-size:clamp(38px,5.6vw,66px);line-height:1.02}
 .post .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:24px;font-size:14.5px;font-weight:600;color:var(--muted)}
 .post .meta img{width:36px;height:36px;border-radius:50%;object-fit:cover}
@@ -380,7 +418,7 @@ def post_page(p, posts):
 <article>
 <header class="post">
   <p class="crumbs"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a></p>
-  <span class="pc-cat">{esc(p["cat"])}</span>
+  <a class="pc-cat" href="/blog/?categoria={cat_slug(p["cat"])}">{esc(p["cat"])}</a>
   <h1 class="display">{esc(p["title"])}</h1>
   <p class="lead">{esc(p["desc"])}</p>
   <p class="meta"><img src="/assets/vinicius.webp" alt="" width="36" height="36"><span>Por <b>Vinícius Girardi</b></span><i class="sep">·</i><span>Publicado em <time datetime="{p["date"].isoformat()}">{data_br(p["date"])}</time></span>{upd}<i class="sep">·</i><span>{p["min"]} min de leitura</span></p>
@@ -419,8 +457,9 @@ def index_page(posts):
   <h1 class="display">Blog da <em class="hl">Bombalo</em>.</h1>
   <p class="sub">SEO, GEO, performance e tudo que faz um site aparecer no Google e nas IAs. Escrito por quem faz sites, sem enrolação.</p>
 </header>
-<section class="wrap"><div class="post-grid">{cards}</div></section>
-</main>'''
+<section class="wrap">{filtros(posts)}<div class="post-grid">{cards}</div></section>
+</main>
+{FILTER_JS}'''
     return page("Blog da Bombalo · SEO, GEO e sites que bombam", desc, url, SITE + "/og.jpg", "website", ld, body)
 
 
