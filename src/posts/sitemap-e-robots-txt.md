@@ -2,7 +2,7 @@
 title: Sitemap e robots.txt sem complicação
 description: Pra que serve o sitemap, pra que serve o robots.txt e o erro clássico que bloqueia o site inteiro no Google. Explicado sem jargão, com checklist.
 date: 2026-12-18
-category: SEO técnico
+category: SEO
 image: sitemap-e-robots-txt.jpg
 image_alt: Sitemap e robots.txt sem complicação
 ---

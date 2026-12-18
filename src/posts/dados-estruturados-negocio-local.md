@@ -2,7 +2,7 @@
 title: Dados estruturados para negócio local: o que são e quando usar
 description: O que é a marcação LocalBusiness, o que ela pode e não pode fazer pelo teu site e como testar sem depender de promessa de estrelinha no Google.
 date: 2026-12-18
-category: SEO técnico, SEO local
+category: SEO
 image: dados-estruturados-negocio-local.jpg
 image_alt: Dados estruturados para negócio local
 ---

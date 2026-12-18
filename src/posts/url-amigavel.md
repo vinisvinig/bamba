@@ -2,7 +2,7 @@
 title: URL amigável: por que o endereço da página importa
 description: O que faz uma URL simples e descritiva, o que o Google recomenda (hífen, palavras, poucos parâmetros) e por que trocar URL sem redirecionar é um erro.
 date: 2026-12-17
-category: SEO técnico
+category: SEO
 image: url-amigavel.jpg
 image_alt: URL amigável
 ---

@@ -141,7 +141,11 @@ def parse(path):
         raise SystemExit(f"{path.name}: imagem precisa ser .jpg, .png ou .webp")
     if not img.exists():
         raise SystemExit(f"{path.name}: imagem não encontrada em src/posts/img/{meta['image']}")
-    cats = [c.strip() for c in meta.get("category", "Blog").split(",") if c.strip()] or ["Blog"]
+    cats = []
+    for c in [c.strip() for c in meta.get("category", "Blog").split(",") if c.strip()] or ["Blog"]:
+        c = "SEO" if c.lower().startswith("seo ") else c  # subcategoria de SEO é só SEO (pedido dele)
+        if c not in cats:
+            cats.append(c)
     if len(cats) > 3:
         raise SystemExit(f"{path.name}: no máximo 3 categorias")
     date = dt.date.fromisoformat(meta["date"])
@@ -178,10 +182,7 @@ def cat_slug(c):
 
 def parents(c):
     """Categoria e as categorias-mãe: "SEO local" e "SEO técnico" também contam como "SEO"."""
-    out = [c]
-    if c.lower().startswith("seo ") and c != "SEO":
-        out.append("SEO")
-    return out
+    return [c]
 
 
 def filter_slugs(p):

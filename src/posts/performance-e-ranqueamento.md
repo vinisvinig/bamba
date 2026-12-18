@@ -2,7 +2,7 @@
 title: Site lento perde cliente e posição no Google
 description: O Google mede a velocidade e a estabilidade do teu site com as Core Web Vitals. Veja o que cada métrica significa, quanto ela pesa no ranqueamento e como deixar o site rápido.
 date: 2026-12-12
-category: Performance, SEO técnico
+category: Performance, SEO
 image: performance.jpg
 image_alt: Velocímetro representando a performance de um site
 ---

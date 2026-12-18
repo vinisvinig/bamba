@@ -2,7 +2,7 @@
 title: Perfil da Empresa no Google: o guia de configuração
 description: Passo a passo para criar, verificar e preencher o Perfil da Empresa no Google: categoria, horário, telefone, fotos e os erros que derrubam a ficha.
 date: 2026-12-14
-category: SEO local
+category: SEO
 image: perfil-da-empresa-no-google.jpg
 image_alt: Guia do Perfil da Empresa no Google
 ---

@@ -8,7 +8,7 @@ O build gera a página do post, a lista em /blog/, os 3 mais recentes na home, o
 
 1. **Título** (até uns 65 caracteres, é o que aparece no Google)
 2. **Resumo** (1 ou 2 frases, até uns 155 caracteres; aparece no card e no Google)
-3. **Categorias**: de 1 a 3, separadas por vírgula. Use as que já existem: SEO, GEO, Performance, SEO local, SEO técnico, Conteúdo, Links (dá pra criar nova se fizer sentido). A primeira é a principal. GEO é separado de SEO. "SEO local" e "SEO técnico" já contam como SEO no filtro, então não precisa repetir "SEO" junto.
+3. **Categorias**: de 1 a 3, separadas por vírgula. Use as que já existem: SEO, GEO, Performance, Conteúdo, Links (dá pra criar nova se fizer sentido). A primeira é a principal. GEO é separado de SEO. Não criar subcategorias de SEO (SEO local, SEO técnico etc.): tudo isso é só "SEO".
 4. **Imagem de capa** (de preferência 1200x630, JPG/PNG/WebP; o build recorta e reduz sozinho). Se não tiver, dá pra gerar uma capa no estilo da marca com `src/capa.py`.
 5. **Texto do post** em Markdown
 6. **Data de publicação** e, se for atualização, a **data de atualização**
