@@ -2,7 +2,7 @@
 title: Pesquisa de palavras-chave sem pagar ferramenta
 description: Descubra o que teus clientes digitam no Google usando autocompletar, pesquisas relacionadas, Search Console e as perguntas do teu próprio balcão.
 date: 2026-12-17
-category: SEO
+category: Conteúdo, SEO
 image: pesquisa-de-palavras-chave-gratis.jpg
 image_alt: Pesquisa de palavras-chave sem pagar ferramenta
 ---

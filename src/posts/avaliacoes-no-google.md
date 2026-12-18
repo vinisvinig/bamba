@@ -2,7 +2,7 @@
 title: Avaliações no Google: como pedir, responder e o que dá problema
 description: Como pedir avaliações no Google de forma ética, responder críticas sem se queimar e por que avaliação comprada ou trocada por desconto é tiro no pé.
 date: 2026-12-17
-category: SEO
+category: SEO local, SEO
 image: avaliacoes-no-google.jpg
 image_alt: Avaliações no Google: como pedir e responder
 ---

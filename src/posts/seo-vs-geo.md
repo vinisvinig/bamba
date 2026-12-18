@@ -2,7 +2,7 @@
 title: SEO e GEO: qual a diferença e o que fazer em cada um
 description: GEO é o novo nome pra aparecer nas respostas de IA, como o ChatGPT e o resumo com IA do Google. Entenda o que muda em relação ao SEO e o que fazer no teu site.
 date: 2026-12-12
-category: SEO e GEO
+category: SEO, GEO
 image: seo-vs-geo.jpg
 image_alt: SEO e GEO lado a lado
 ---

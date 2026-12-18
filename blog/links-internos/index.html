@@ -71,7 +71,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
    "mainEntityOfPage": "https://bombalo.com.br/blog/links-internos/",
    "url": "https://bombalo.com.br/blog/links-internos/",
    "inLanguage": "pt-BR",
-   "articleSection": "SEO",
+   "articleSection": [
+    "Links",
+    "SEO técnico"
+   ],
    "isPartOf": {
     "@id": "https://bombalo.com.br/blog/#blog"
    }
@@ -151,7 +154,7 @@ footer a{color:inherit}
 .post-card[hidden]{display:none}
 /* post */
 .post{width:min(760px,100% - 40px);margin:0 auto;padding:clamp(36px,6vw,70px) 0 0}
-.post .pc-cat{display:inline-block;margin:26px 0 18px;text-decoration:none}
+.post .pc-cats{margin:26px 0 18px}.post .pc-cat{text-decoration:none}
 .post h1{font-size:clamp(38px,5.6vw,66px);line-height:1.02}
 .post .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:24px;font-size:14.5px;font-weight:600;color:var(--muted)}
 .post .meta img{width:36px;height:36px;border-radius:50%;object-fit:cover}
@@ -197,7 +200,8 @@ footer a{color:inherit}
 .pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .post-card:hover .pc-img img{transform:scale(1.04)}
 .pc-body{display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px;flex:1}
-.pc-cat{align-self:flex-start;font-size:12.5px;font-weight:800;color:var(--pill-ink);background:var(--pill);padding:5px 11px;border-radius:999px}
+.pc-cats{display:flex;flex-wrap:wrap;gap:6px}
+.pc-cat{font-size:12.5px;font-weight:800;color:var(--pill-ink);background:var(--pill);padding:5px 11px;border-radius:999px}
 .pc-title{font-family:"Clash",sans-serif;font-weight:600;font-size:clamp(22px,2vw,26px);line-height:1.08;letter-spacing:-.01em}
 .pc-desc{color:var(--muted);font-size:15.5px;line-height:1.5}
 .pc-date{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:600;color:var(--muted)}
@@ -223,7 +227,7 @@ footer a{color:inherit}
 <article>
 <header class="post">
   <p class="crumbs"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a></p>
-  <a class="pc-cat" href="/blog/?categoria=seo">SEO</a>
+  <p class="pc-cats"><a class="pc-cat" href="/blog/?categoria=links">Links</a><a class="pc-cat" href="/blog/?categoria=seo-tecnico">SEO técnico</a></p>
   <h1 class="display">Links internos: o caminho que faz o Google achar tuas páginas</h1>
   <p class="lead">Como ligar as páginas do teu site entre si, escrever um bom texto âncora e evitar páginas órfãs que o Google e o cliente nunca encontram.</p>
   <p class="meta"><img src="/assets/vinicius.webp" alt="" width="36" height="36"><span>Por <b>Vinícius Girardi</b></span><i class="sep">·</i><span>Publicado em <time datetime="2026-12-17">17 de dezembro de 2026</time></span><i class="sep">·</i><span>5 min de leitura</span></p>
@@ -280,7 +284,7 @@ footer a{color:inherit}
   <div><h2 class="display">Teu site tá ajudando ou atrapalhando?</h2><p>Manda o link e eu te devolvo 3 melhorias pra ele aparecer mais e vender mais. Grátis, resposta em até 24h.</p></div>
   <a class="btn" href="/#analise">Quero minha análise grátis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </section>
-<section class="more-posts"><h2 class="display">Leia também</h2><div class="post-grid"><a class="post-card" href="/blog/url-amigavel/" data-cat="seo"><span class="pc-img"><img src="/blog/url-amigavel/capa.jpg" alt="URL amigável" width="1200" height="630" loading="lazy" decoding="async"></span><span class="pc-body"><span class="pc-cat">SEO</span><span class="pc-title">URL amigável: por que o endereço da página importa</span><span class="pc-desc">O que faz uma URL simples e descritiva, o que o Google recomenda (hífen, palavras, poucos parâmetros) e por que trocar URL sem redirecionar é um erro.</span><span class="pc-date"><time datetime="2026-12-17">17/12/2026</time></span></span></a><a class="post-card" href="/blog/title-e-meta-description/" data-cat="seo"><span class="pc-img"><img src="/blog/title-e-meta-description/capa.jpg" alt="Title e meta description no Google" width="1200" height="630" loading="lazy" decoding="async"></span><span class="pc-body"><span class="pc-cat">SEO</span><span class="pc-title">Title e meta description: a vitrine do teu site no Google</span><span class="pc-desc">Como escrever o título e a descrição que aparecem no Google para gerar clique, e por que o Google às vezes reescreve o que tu colocou.</span><span class="pc-date"><time datetime="2026-12-17">17/12/2026</time></span></span></a><a class="post-card" href="/blog/praticas-que-dao-penalidade/" data-cat="seo"><span class="pc-img"><img src="/blog/praticas-que-dao-penalidade/capa.jpg" alt="Atalhos que derrubam um site no Google" width="1200" height="630" loading="lazy" decoding="async"></span><span class="pc-body"><span class="pc-cat">SEO</span><span class="pc-title">Comprar link e outros atalhos que derrubam teu site</span><span class="pc-desc">Compra de links, palavra repetida, texto escondido, cloaking: os atalhos que as políticas de spam do Google proíbem e o que acontece com quem usa.</span><span class="pc-date"><time datetime="2026-12-17">17/12/2026</time></span></span></a></div></section>
+<section class="more-posts"><h2 class="display">Leia também</h2><div class="post-grid"><a class="post-card" href="/blog/url-amigavel/" data-cat="seo-tecnico"><span class="pc-img"><img src="/blog/url-amigavel/capa.jpg" alt="URL amigável" width="1200" height="630" loading="lazy" decoding="async"></span><span class="pc-body"><span class="pc-cats"><span class="pc-cat">SEO técnico</span></span><span class="pc-title">URL amigável: por que o endereço da página importa</span><span class="pc-desc">O que faz uma URL simples e descritiva, o que o Google recomenda (hífen, palavras, poucos parâmetros) e por que trocar URL sem redirecionar é um erro.</span><span class="pc-date"><time datetime="2026-12-17">17/12/2026</time></span></span></a><a class="post-card" href="/blog/title-e-meta-description/" data-cat="seo-tecnico conteudo"><span class="pc-img"><img src="/blog/title-e-meta-description/capa.jpg" alt="Title e meta description no Google" width="1200" height="630" loading="lazy" decoding="async"></span><span class="pc-body"><span class="pc-cats"><span class="pc-cat">SEO técnico</span><span class="pc-cat">Conteúdo</span></span><span class="pc-title">Title e meta description: a vitrine do teu site no Google</span><span class="pc-desc">Como escrever o título e a descrição que aparecem no Google para gerar clique, e por que o Google às vezes reescreve o que tu colocou.</span><span class="pc-date"><time datetime="2026-12-17">17/12/2026</time></span></span></a><a class="post-card" href="/blog/praticas-que-dao-penalidade/" data-cat="seo links"><span class="pc-img"><img src="/blog/praticas-que-dao-penalidade/capa.jpg" alt="Atalhos que derrubam um site no Google" width="1200" height="630" loading="lazy" decoding="async"></span><span class="pc-body"><span class="pc-cats"><span class="pc-cat">SEO</span><span class="pc-cat">Links</span></span><span class="pc-title">Comprar link e outros atalhos que derrubam teu site</span><span class="pc-desc">Compra de links, palavra repetida, texto escondido, cloaking: os atalhos que as políticas de spam do Google proíbem e o que acontece com quem usa.</span><span class="pc-date"><time datetime="2026-12-17">17/12/2026</time></span></span></a></div></section>
 </main>
 <footer>
   <div class="wrap">

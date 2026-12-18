@@ -2,7 +2,7 @@
 title: Backlinks honestos: como conseguir links de outros sites no RS
 description: Entidades de classe, imprensa local, eventos e parcerias: como um negócio do RS ganha links de outros sites sem comprar nada e sem cair em spam.
 date: 2026-12-17
-category: SEO
+category: Links, SEO
 image: backlinks-honestos.jpg
 image_alt: Backlinks honestos para negócios do RS
 ---

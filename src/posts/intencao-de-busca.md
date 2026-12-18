@@ -2,7 +2,7 @@
 title: Intenção de busca: o que a pessoa quer quando digita
 description: Informar, comparar, contratar ou chegar: entenda os tipos de intenção de busca e descubra qual página do teu site deve responder a cada um.
 date: 2026-12-17
-category: SEO
+category: Conteúdo, SEO
 image: intencao-de-busca.jpg
 image_alt: Intenção de busca: o que a pessoa quer quando digita
 ---

@@ -2,7 +2,7 @@
 title: Links internos: o caminho que faz o Google achar tuas páginas
 description: Como ligar as páginas do teu site entre si, escrever um bom texto âncora e evitar páginas órfãs que o Google e o cliente nunca encontram.
 date: 2026-12-17
-category: SEO
+category: Links, SEO técnico
 image: links-internos.jpg
 image_alt: Links internos no site
 ---

@@ -2,7 +2,7 @@
 title: Comprar link e outros atalhos que derrubam teu site
 description: Compra de links, palavra repetida, texto escondido, cloaking: os atalhos que as políticas de spam do Google proíbem e o que acontece com quem usa.
 date: 2026-12-17
-category: SEO
+category: SEO, Links
 image: praticas-que-dao-penalidade.jpg
 image_alt: Atalhos que derrubam um site no Google
 ---

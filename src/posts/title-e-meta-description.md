@@ -2,7 +2,7 @@
 title: Title e meta description: a vitrine do teu site no Google
 description: Como escrever o título e a descrição que aparecem no Google para gerar clique, e por que o Google às vezes reescreve o que tu colocou.
 date: 2026-12-17
-category: SEO
+category: SEO técnico, Conteúdo
 image: title-e-meta-description.jpg
 image_alt: Title e meta description no Google
 ---

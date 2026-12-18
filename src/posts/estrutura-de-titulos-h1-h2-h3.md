@@ -2,7 +2,7 @@
 title: H1, H2, H3: como organizar os títulos de uma página
 description: Para que servem H1, H2 e H3, o que o Google diz sobre a ordem dos títulos e como montar uma página que gente, leitor de tela e buscador entendem.
 date: 2026-12-17
-category: SEO
+category: Conteúdo, SEO técnico
 image: estrutura-de-titulos-h1-h2-h3.jpg
 image_alt: Como organizar os títulos H1, H2 e H3
 ---

@@ -122,6 +122,9 @@ def parse(path):
         raise SystemExit(f"{path.name}: imagem precisa ser .jpg, .png ou .webp")
     if not img.exists():
         raise SystemExit(f"{path.name}: imagem não encontrada em src/posts/img/{meta['image']}")
+    cats = [c.strip() for c in meta.get("category", "Blog").split(",") if c.strip()] or ["Blog"]
+    if len(cats) > 3:
+        raise SystemExit(f"{path.name}: no máximo 3 categorias")
     date = dt.date.fromisoformat(meta["date"])
     upd = dt.date.fromisoformat(meta["updated"]) if meta.get("updated") else None
     if upd and upd <= date:
@@ -129,7 +132,7 @@ def parse(path):
     body = m.group(2).strip()
     words = len(re.findall(r"\w+", body))
     return {"slug": slug, "title": meta["title"], "desc": meta["description"], "date": date, "upd": upd,
-            "cat": meta.get("category", "Blog"), "img": img, "alt": meta.get("image_alt") or meta["title"],
+            "cats": cats, "cat": cats[0], "img": img, "alt": meta.get("image_alt") or meta["title"],
             "body": md(body), "min": max(1, round(words / 200)), "url": f"{SITE}/blog/{slug}/", "capa": "capa.jpg" if HAS_PIL else "capa" + img.suffix.lower()}
 
 
@@ -158,7 +161,8 @@ def filtros(posts):
     """Botões de filtro por categoria (as com mais posts primeiro)."""
     cont = {}
     for p in posts:
-        cont[p["cat"]] = cont.get(p["cat"], 0) + 1
+        for c in p["cats"]:
+            cont[c] = cont.get(c, 0) + 1
     cats = sorted(cont, key=lambda c: (-cont[c], c))
     if len(cats) < 2:
         return ""
@@ -171,7 +175,7 @@ def filtros(posts):
 FILTER_JS = """<script>
 (()=>{const bs=[...document.querySelectorAll('.chip-f')],cs=[...document.querySelectorAll('.post-grid .post-card')],empty=document.getElementById('noPosts');
 function set(f){bs.forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-let n=0;cs.forEach(c=>{const show=!f||c.dataset.cat===f;c.hidden=!show;if(show)n++});
+let n=0;cs.forEach(c=>{const show=!f||c.dataset.cat.split(' ').includes(f);c.hidden=!show;if(show)n++});
 const u=new URL(location);if(f)u.searchParams.set('categoria',f);else u.searchParams.delete('categoria');history.replaceState(null,'',u)}
 bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.f)));
 const q=new URLSearchParams(location.search).get('categoria');if(q&&bs.some(b=>b.dataset.f===q))set(q);})();
@@ -188,9 +192,9 @@ def dates_html(p, cls="dates"):
 def card(p, prefix="/blog/", lazy=True):
     """Card clicável inteiro: imagem, categoria, título, resumo, datas."""
     ld = ' loading="lazy" decoding="async"' if lazy else ""
-    return (f'<a class="post-card" href="{prefix}{p["slug"]}/" data-cat="{cat_slug(p["cat"])}">'
+    return (f'<a class="post-card" href="{prefix}{p["slug"]}/" data-cat="{" ".join(cat_slug(c) for c in p["cats"])}">'
             f'<span class="pc-img"><img src="/blog/{p["slug"]}/{p["capa"]}" alt="{esc(p["alt"])}" width="1200" height="630"{ld}></span>'
-            f'<span class="pc-body"><span class="pc-cat">{esc(p["cat"])}</span>'
+            f'<span class="pc-body"><span class="pc-cats">' + "".join(f'<span class="pc-cat">{esc(c)}</span>' for c in p["cats"]) + '</span>'
             f'<span class="pc-title">{esc(p["title"])}</span>'
             f'<span class="pc-desc">{esc(p["desc"])}</span>'
             f'{dates_html(p, "pc-date").replace("<p ", "<span ").replace("</p>", "</span>")}</span></a>')
@@ -224,7 +228,8 @@ CARD_CSS = """
 .pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .post-card:hover .pc-img img{transform:scale(1.04)}
 .pc-body{display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px;flex:1}
-.pc-cat{align-self:flex-start;font-size:12.5px;font-weight:800;color:var(--pill-ink);background:var(--pill);padding:5px 11px;border-radius:999px}
+.pc-cats{display:flex;flex-wrap:wrap;gap:6px}
+.pc-cat{font-size:12.5px;font-weight:800;color:var(--pill-ink);background:var(--pill);padding:5px 11px;border-radius:999px}
 .pc-title{font-family:"Clash",sans-serif;font-weight:600;font-size:clamp(22px,2vw,26px);line-height:1.08;letter-spacing:-.01em}
 .pc-desc{color:var(--muted);font-size:15.5px;line-height:1.5}
 .pc-date{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:600;color:var(--muted)}
@@ -282,7 +287,7 @@ footer a{color:inherit}
 .post-card[hidden]{display:none}
 /* post */
 .post{width:min(760px,100% - 40px);margin:0 auto;padding:clamp(36px,6vw,70px) 0 0}
-.post .pc-cat{display:inline-block;margin:26px 0 18px;text-decoration:none}
+.post .pc-cats{margin:26px 0 18px}.post .pc-cat{text-decoration:none}
 .post h1{font-size:clamp(38px,5.6vw,66px);line-height:1.02}
 .post .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:24px;font-size:14.5px;font-weight:600;color:var(--muted)}
 .post .meta img{width:36px;height:36px;border-radius:50%;object-fit:cover}
@@ -404,7 +409,7 @@ def post_page(p, posts):
          "image": {"@type": "ImageObject", "url": img, "width": 1200, "height": 630},
          "datePublished": p["date"].isoformat(), "dateModified": (p["upd"] or p["date"]).isoformat(),
          "author": AUTHOR, "publisher": ORG, "mainEntityOfPage": p["url"], "url": p["url"],
-         "inLanguage": "pt-BR", "articleSection": p["cat"], "isPartOf": {"@id": SITE + "/blog/#blog"}},
+         "inLanguage": "pt-BR", "articleSection": p["cats"], "isPartOf": {"@id": SITE + "/blog/#blog"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"},
@@ -418,7 +423,7 @@ def post_page(p, posts):
 <article>
 <header class="post">
   <p class="crumbs"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a></p>
-  <a class="pc-cat" href="/blog/?categoria={cat_slug(p["cat"])}">{esc(p["cat"])}</a>
+  <p class="pc-cats">{"".join(f'<a class="pc-cat" href="/blog/?categoria={cat_slug(c)}">{esc(c)}</a>' for c in p["cats"])}</p>
   <h1 class="display">{esc(p["title"])}</h1>
   <p class="lead">{esc(p["desc"])}</p>
   <p class="meta"><img src="/assets/vinicius.webp" alt="" width="36" height="36"><span>Por <b>Vinícius Girardi</b></span><i class="sep">·</i><span>Publicado em <time datetime="{p["date"].isoformat()}">{data_br(p["date"])}</time></span>{upd}<i class="sep">·</i><span>{p["min"]} min de leitura</span></p>
