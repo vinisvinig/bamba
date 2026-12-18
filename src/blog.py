@@ -209,12 +209,25 @@ def filtros(posts):
 
 
 FILTER_JS = """<script>
-(()=>{const bs=[...document.querySelectorAll('.chip-f')],cs=[...document.querySelectorAll('.post-grid .post-card')],empty=document.getElementById('noPosts');
-function set(f){bs.forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-let n=0;cs.forEach(c=>{const show=!f||c.dataset.cat.split(' ').includes(f);c.hidden=!show;if(show)n++});
-const u=new URL(location);if(f)u.searchParams.set('categoria',f);else u.searchParams.delete('categoria');history.replaceState(null,'',u)}
+(()=>{const bs=[...document.querySelectorAll('.chip-f')],cs=[...document.querySelectorAll('.post-grid .post-card')],
+inp=document.getElementById('busca'),empty=document.getElementById('noPosts'),cnt=document.getElementById('buscaN');
+const norm=t=>t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+let f='',q='',idx=null;
+cs.forEach(c=>c._t=norm(c.innerText));
+async function load(){if(idx)return;try{const r=await fetch('/blog/busca.json');const d=await r.json();idx={};d.forEach(x=>idx[x.u]=norm(x.t));cs.forEach(c=>{const k=c.getAttribute('href');if(idx[k])c._t+=' '+idx[k]});}catch(e){idx={}}apply()}
+function apply(){const terms=norm(q).split(/\\s+/).filter(Boolean);let n=0;
+cs.forEach(c=>{const show=(!f||c.dataset.cat.split(' ').includes(f))&&terms.every(t=>c._t.includes(t));c.hidden=!show;if(show)n++});
+empty.hidden=n>0;cnt.textContent=(q||f)?(n===1?'1 post':n+' posts'):'';
+const u=new URL(location);f?u.searchParams.set('categoria',f):u.searchParams.delete('categoria');q?u.searchParams.set('q',q):u.searchParams.delete('q');history.replaceState(null,'',u)}
+function set(v){f=v;bs.forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});apply()}
 bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.f)));
-const q=new URLSearchParams(location.search).get('categoria');if(q&&bs.some(b=>b.dataset.f===q))set(q);})();
+inp.addEventListener('focus',load,{once:true});
+inp.addEventListener('input',()=>{q=inp.value.trim();apply()});
+inp.addEventListener('keydown',e=>{if(e.key==='Escape'){inp.value='';q='';apply()}});
+document.getElementById('buscaForm').addEventListener('submit',e=>e.preventDefault());
+const sp=new URLSearchParams(location.search),c0=sp.get('categoria'),q0=sp.get('q');
+if(q0){inp.value=q0;q=q0;load()}
+if(c0&&bs.some(b=>b.dataset.f===c0))set(c0);else apply();})();
 </script>"""
 
 
@@ -313,6 +326,15 @@ footer a{color:inherit}
 .blog-hero{padding:clamp(50px,8vw,100px) 0 clamp(30px,5vw,56px)}
 .blog-hero h1{font-size:clamp(48px,7vw,104px);max-width:12ch;margin-top:22px}
 .blog-hero p.sub{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:600px;margin-top:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.search{position:relative;display:flex;align-items:center;max-width:620px;margin:0 0 18px}
+.search svg{position:absolute;left:20px;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg2);border:0;border-radius:999px;padding:16px 110px 16px 54px;box-shadow:inset 0 0 0 1.5px var(--line);outline:none;transition:box-shadow .2s}
+.search input:focus{box-shadow:inset 0 0 0 2px var(--acc)}
+.search input::placeholder{color:var(--muted)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+#buscaN{position:absolute;right:22px;font-size:14px;font-weight:700;color:var(--muted)}
+.no-posts{padding:40px 0;font-size:18px;color:var(--muted)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
 .chip-f{font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:10px 16px;border-radius:999px;border:0;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ghost);transition:background .2s,color .2s,box-shadow .2s}
 .chip-f small{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px}
@@ -501,7 +523,12 @@ def index_page(posts):
   <h1 class="display">Blog da <em class="hl">Bombalo</em>.</h1>
   <p class="sub">SEO, GEO, performance e tudo que faz um site aparecer no Google e nas IAs. Escrito por quem faz sites, sem enrolação.</p>
 </header>
-<section class="wrap">{filtros(posts)}<div class="post-grid">{cards}</div></section>
+<section class="wrap">
+<form class="search" id="buscaForm" role="search"><label class="sr" for="busca">Buscar no blog</label>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input id="busca" type="search" placeholder="Buscar por assunto, termo ou categoria" autocomplete="off"><span id="buscaN" aria-live="polite"></span></form>
+{filtros(posts)}<div class="post-grid">{cards}</div>
+<p class="no-posts" id="noPosts" hidden>Nenhum post encontrado. Tenta outra palavra ou limpa o filtro.</p></section>
 </main>
 {FILTER_JS}'''
     return page("Blog da Bombalo · SEO, GEO e sites que bombam", desc, url, SITE + "/og.jpg", "website", ld, body)
@@ -557,6 +584,8 @@ def build_blog():
         (d / "index.html").write_text(post_page(p, posts), encoding="utf-8")
     (blog / "index.html").write_text(index_page(posts), encoding="utf-8")
     (blog / "feed.xml").write_text(feed(posts), encoding="utf-8")
+    busca = [{"u": f"/blog/{p['slug']}/", "t": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(p["body"])))} for p in posts]
+    (blog / "busca.json").write_text(json.dumps(busca, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "sitemap.xml").write_text(sitemap(posts), encoding="utf-8")
     for f in blog.rglob("*.html"):
         if "—" in f.read_text(encoding="utf-8"):

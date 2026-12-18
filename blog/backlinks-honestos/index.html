@@ -144,6 +144,15 @@ footer a{color:inherit}
 .blog-hero{padding:clamp(50px,8vw,100px) 0 clamp(30px,5vw,56px)}
 .blog-hero h1{font-size:clamp(48px,7vw,104px);max-width:12ch;margin-top:22px}
 .blog-hero p.sub{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:600px;margin-top:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.search{position:relative;display:flex;align-items:center;max-width:620px;margin:0 0 18px}
+.search svg{position:absolute;left:20px;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg2);border:0;border-radius:999px;padding:16px 110px 16px 54px;box-shadow:inset 0 0 0 1.5px var(--line);outline:none;transition:box-shadow .2s}
+.search input:focus{box-shadow:inset 0 0 0 2px var(--acc)}
+.search input::placeholder{color:var(--muted)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+#buscaN{position:absolute;right:22px;font-size:14px;font-weight:700;color:var(--muted)}
+.no-posts{padding:40px 0;font-size:18px;color:var(--muted)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
 .chip-f{font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:10px 16px;border-radius:999px;border:0;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ghost);transition:background .2s,color .2s,box-shadow .2s}
 .chip-f small{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px}
