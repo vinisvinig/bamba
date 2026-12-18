@@ -2,7 +2,7 @@
 title: Como o Google encontra, lê e guarda teu site
 description: Rastreamento, indexação e ranqueamento sem jargão: entenda o caminho que tua página faz até aparecer no Google e onde ela pode travar.
 date: 2026-12-14
-category: SEO técnico, SEO
+category: SEO técnico
 image: como-o-google-rastreia-e-indexa.jpg
 image_alt: Como o Google encontra, lê e guarda um site
 ---

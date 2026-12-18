@@ -2,7 +2,7 @@
 title: "Google Search Console: os primeiros passos"
 description: Como cadastrar e verificar teu site no Search Console, enviar o sitemap e usar a Inspeção de URL. A ferramenta grátis do Google, sem mistério.
 date: 2026-12-18
-category: SEO técnico, SEO
+category: SEO técnico
 image: google-search-console-primeiros-passos.jpg
 image_alt: Google Search Console, primeiros passos
 ---

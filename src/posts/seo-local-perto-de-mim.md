@@ -2,7 +2,7 @@
 title: SEO local: como aparecer no "perto de mim"
 description: Relevância, distância e destaque: os três fatores que o Google usa na busca local e o que tu realmente controla para aparecer no mapa.
 date: 2026-12-14
-category: SEO local, SEO
+category: SEO local
 image: seo-local-perto-de-mim.jpg
 image_alt: SEO local: aparecer no perto de mim
 ---

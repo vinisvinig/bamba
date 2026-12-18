@@ -176,11 +176,28 @@ def cat_slug(c):
     return re.sub(r"[^a-z0-9]+", "-", c).strip("-")
 
 
+def parents(c):
+    """Categoria e as categorias-mãe: "SEO local" e "SEO técnico" também contam como "SEO"."""
+    out = [c]
+    if c.lower().startswith("seo ") and c != "SEO":
+        out.append("SEO")
+    return out
+
+
+def filter_slugs(p):
+    seen = []
+    for c in p["cats"]:
+        for x in parents(c):
+            if cat_slug(x) not in seen:
+                seen.append(cat_slug(x))
+    return seen
+
+
 def filtros(posts):
     """Botões de filtro por categoria (as com mais posts primeiro)."""
     cont = {}
     for p in posts:
-        for c in p["cats"]:
+        for c in {x for c in p["cats"] for x in parents(c)}:
             cont[c] = cont.get(c, 0) + 1
     cats = sorted(cont, key=lambda c: (-cont[c], c))
     if len(cats) < 2:
@@ -211,7 +228,7 @@ def dates_html(p, cls="dates"):
 def card(p, prefix="/blog/", lazy=True):
     """Card clicável inteiro: imagem, categoria, título, resumo, datas."""
     ld = ' loading="lazy" decoding="async"' if lazy else ""
-    return (f'<a class="post-card" href="{prefix}{p["slug"]}/" data-cat="{" ".join(cat_slug(c) for c in p["cats"])}">'
+    return (f'<a class="post-card" href="{prefix}{p["slug"]}/" data-cat="{" ".join(filter_slugs(p))}">'
             f'<span class="pc-img"><img src="/blog/{p["slug"]}/{p["capa"]}" alt="{esc(p["alt"])}" width="1200" height="630"{ld}></span>'
             f'<span class="pc-body"><span class="pc-cats">' + "".join(f'<span class="pc-cat">{esc(c)}</span>' for c in p["cats"]) + '</span>'
             f'<span class="pc-title">{esc(p["title"])}</span>'
